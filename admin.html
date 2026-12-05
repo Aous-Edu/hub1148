@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>لوحة الإدارة | حاضنة المبادرات النوعية بالثانوية الرابعة</title>
   
   <!-- خط القاهرة الرسمي المعتمد -->
@@ -311,8 +311,42 @@
   </script>
 
   <style>
+    :root {
+      --target-size: 24px;
+    }
+    @media (pointer: coarse) {
+      :root {
+        --target-size: 44px;
+      }
+      :where(button, select, input:not([type="checkbox"], [type="radio"], [type="range"]), [role="button"], nav a) {
+        min-block-size: var(--target-size);
+      }
+      :where(input:not([type="checkbox"], [type="radio"], [type="range"]), select, textarea) {
+        font-size: 16px !important;
+      }
+    }
     body {
       font-family: 'Cairo', sans-serif;
+      overflow-wrap: break-word;
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    img, video {
+      max-inline-size: 100%;
+      block-size: auto;
+    }
+    :where(a, code) {
+      overflow-wrap: anywhere;
+    }
+    h1, h2, h3 {
+      text-wrap: balance;
+    }
+    p, li {
+      text-wrap: pretty;
+    }
+    body.auth-pending > *:not(#authGateOverlay) {
+      visibility: hidden;
     }
     .glass-card {
       background: rgba(255, 255, 255, 0.95);
@@ -347,6 +381,113 @@
     #adminTabBtn-passwords,
     #adminSection-passwords { display: none !important; }
 
+    /* جداول متجاوبة مع شاشات الجوال والأجهزة اللوحية */
+    .table-wrapper {
+      overflow-x: auto;
+      max-inline-size: 100%;
+      container-type: inline-size;
+    }
+    @container (inline-size < 1000px) {
+      .responsive-table,
+      .responsive-table thead,
+      .responsive-table tbody,
+      .responsive-table tr,
+      .responsive-table th,
+      .responsive-table td {
+        display: block;
+        inline-size: 100%;
+        min-inline-size: 0 !important;
+      }
+      .responsive-table thead {
+        display: none;
+      }
+      .responsive-table tbody {
+        padding: 0.75rem;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.75rem;
+        background: rgba(247, 246, 241, 0.55);
+      }
+      .responsive-table tbody tr {
+        background: #ffffff;
+        border: 1px solid #E6DBC6;
+        border-radius: 1rem;
+        padding: 0.65rem 0.85rem;
+        box-shadow: 0 1px 3px rgba(29, 74, 68, 0.06);
+      }
+      .responsive-table tbody tr:has(td[colspan]) {
+        grid-column: 1 / -1;
+      }
+      .responsive-table tbody td {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.25rem;
+        padding: 0.5rem 0 !important;
+        border-bottom: 1px dashed rgba(230, 219, 198, 0.75);
+        white-space: normal !important;
+        text-align: right;
+      }
+      .responsive-table tbody td > div {
+        max-inline-size: 100%;
+      }
+      .responsive-table tbody td:last-child {
+        border-bottom: 0;
+        padding-top: 0.65rem !important;
+      }
+      .responsive-table tbody td:last-child > div {
+        inline-size: 100%;
+        justify-content: flex-start;
+      }
+      .responsive-table tbody td::before {
+        content: attr(data-label);
+        font-weight: 800;
+        color: #1D4A44;
+        font-size: 0.7rem;
+        flex-shrink: 0;
+      }
+      .responsive-table tbody td[colspan] {
+        display: block;
+        text-align: center;
+        border-bottom: 0;
+        padding: 1rem !important;
+      }
+      .responsive-table tbody td[colspan]::before {
+        display: none;
+      }
+      .responsive-table tbody td .line-clamp-1,
+      .responsive-table tbody td .line-clamp-2 {
+        -webkit-line-clamp: unset;
+        display: block;
+      }
+    }
+    @container (inline-size >= 640px) and (inline-size < 1000px) {
+      .responsive-table tbody {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @supports not (container-type: inline-size) {
+      @media (max-width: 999px) {
+        .responsive-table,
+        .responsive-table thead,
+        .responsive-table tbody,
+        .responsive-table tr,
+        .responsive-table th,
+        .responsive-table td {
+          display: block;
+          inline-size: 100%;
+          min-inline-size: 0 !important;
+        }
+        .responsive-table thead { display: none; }
+        .responsive-table tbody { padding: 0.75rem; display: grid; gap: 0.75rem; background: rgba(247, 246, 241, 0.55); }
+        .responsive-table tbody tr { background: #fff; border: 1px solid #E6DBC6; border-radius: 1rem; padding: 0.65rem 0.85rem; }
+        .responsive-table tbody td { display: flex; flex-direction: column; align-items: flex-start; gap: 0.25rem; padding: 0.5rem 0 !important; border-bottom: 1px dashed rgba(230, 219, 198, 0.75); white-space: normal !important; text-align: right; }
+        .responsive-table tbody td:last-child { border-bottom: 0; }
+        .responsive-table tbody td::before { content: attr(data-label); font-weight: 800; color: #1D4A44; font-size: 0.7rem; }
+        .responsive-table tbody td[colspan]::before { display: none; }
+      }
+    }
+
     @media print {
       .no-print {
         display: none !important;
@@ -358,43 +499,53 @@
     }
   </style>
 </head>
-<body class="bg-brand-cream text-slate-800 antialiased min-h-screen flex flex-col custom-scrollbar">
+<body class="bg-brand-cream text-slate-800 antialiased min-h-dvh flex flex-col custom-scrollbar auth-pending">
 
-  <!-- إشعار Toast منبثق -->
-  <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 transform -translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
-    <div id="toastContent" class="px-5 py-3 rounded-xl shadow-xl font-bold text-sm flex items-center gap-3 border text-white">
-      <i id="toastIcon" class="fa-solid fa-circle-check text-base"></i>
-      <span id="toastMsg">تم تنفيذ الإجراء بنجاح</span>
+  <div id="authGateOverlay" class="fixed inset-0 bg-brand-cream z-50 flex items-center justify-center p-4 no-print">
+    <div class="text-center space-y-3">
+      <div class="w-12 h-12 rounded-2xl bg-brand-dark text-brand-sand mx-auto flex items-center justify-center text-lg shadow-md">
+        <i class="fa-solid fa-shield-halved animate-pulse"></i>
+      </div>
+      <p class="text-xs font-bold text-brand-dark">جاري التحقق من صلاحية الإدارة...</p>
     </div>
   </div>
 
-  <!-- الشريط العلوي للإدارة (Navbar) -->
-  <header class="bg-brand-dark text-white sticky top-0 z-40 shadow-lg border-b-2 border-brand-brown no-print">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-20">
+  <!-- إشعار Toast منبثق -->
+  <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] max-w-md transform -translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div id="toastContent" class="px-4 py-3 rounded-xl shadow-xl font-bold text-xs sm:text-sm flex items-center gap-3 border text-white">
+      <i id="toastIcon" class="fa-solid fa-circle-check text-base shrink-0"></i>
+      <span id="toastMsg" class="leading-snug">تم تنفيذ الإجراء بنجاح</span>
+    </div>
+  </div>
+
+  <!-- الشريط العلوي للإدارة والتبويبات داخل حاوية متجاوبة تمنع التداخل -->
+  <div class="sm:sticky sm:top-0 z-40 no-print">
+  <header class="bg-brand-dark text-white shadow-lg border-b-2 border-brand-brown">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 py-2.5 sm:py-3 min-h-[4.5rem]">
         
-        <div class="flex items-center gap-3">
-          <div class="h-14 p-1.5 bg-white rounded-xl border border-brand-beige/40 flex items-center justify-center shadow-md">
+        <div class="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
+          <div class="h-11 sm:h-14 p-1 sm:p-1.5 bg-white rounded-xl border border-brand-beige/40 flex items-center justify-center shadow-md shrink-0">
             <img src="logo.png" alt="شعار الثانوية الرابعة بالجبيل" class="h-full w-auto object-contain">
           </div>
-          <div>
-            <div class="flex items-center gap-2">
-              <span class="text-xs px-2.5 py-0.5 rounded bg-brand-brown/20 text-brand-sand font-bold border border-brand-brown/30">
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+              <span class="text-[11px] sm:text-xs px-2 sm:px-2.5 py-0.5 rounded bg-brand-brown/20 text-brand-sand font-bold border border-brand-brown/30">
                 لوحة الإدارة
               </span>
               <span class="text-xs text-brand-beige font-semibold hidden sm:inline">الثانوية الرابعة بالجبيل</span>
             </div>
-            <h1 class="text-base sm:text-lg font-black text-white tracking-wide flex items-center gap-2">
+            <h1 class="text-sm sm:text-lg font-black text-white tracking-wide leading-snug">
               <span>حاضنة المبادرات النوعية بالثانوية الرابعة</span>
             </h1>
           </div>
         </div>
 
-        <div class="flex items-center gap-3">
+        <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
           <!-- بطاقة المديرة -->
-          <div class="flex items-center gap-2.5 bg-white/10 border border-white/15 px-3.5 py-1.5 rounded-xl shadow-sm">
+          <div class="hidden lg:flex items-center gap-2.5 bg-white/10 border border-white/15 px-3.5 py-1.5 rounded-xl shadow-sm">
             <div class="w-8 h-8 rounded-full bg-brand-brown text-white flex items-center justify-center font-bold text-xs shadow-md">
-              <i class="fa-solid fa-award"></i>
+              <i class="fa-solid fa-award" aria-hidden="true"></i>
             </div>
             <div class="text-right">
               <div class="text-xs font-bold text-white leading-tight">فريدة بنت سعود العتيبي</div>
@@ -402,26 +553,20 @@
             </div>
           </div>
 
-          <!-- زر العودة لبوابة المنسوبات -->
-          <a href="index.html" class="px-3.5 py-2 bg-brand-brown/20 hover:bg-brand-brown text-brand-sand hover:text-white border border-brand-brown/40 font-bold text-xs rounded-xl transition flex items-center gap-1.5">
-            <i class="fa-solid fa-chalkboard-user"></i>
-            <span class="hidden sm:inline">بوابة المنسوبات</span>
-          </a>
-
-          <button onclick="openAdminPasswordModal()" class="px-3 py-2 bg-white/10 hover:bg-white/20 text-white font-semibold text-xs rounded-xl transition flex items-center gap-1.5 border border-white/15" title="تغيير كلمة سر الإدارة">
-            <i class="fa-solid fa-key"></i>
+          <button onclick="openAdminPasswordModal()" aria-label="تغيير كلمة سر الإدارة" class="px-2.5 sm:px-3 py-2 bg-white/10 hover:bg-white/20 text-white font-semibold text-xs rounded-xl transition flex items-center gap-1.5 border border-white/15" title="تغيير كلمة سر الإدارة">
+            <i class="fa-solid fa-key" aria-hidden="true"></i>
             <span class="hidden md:inline">كلمة سر الإدارة</span>
           </button>
 
           <!-- زر تصدير التقرير والطباعة -->
-          <button onclick="window.print()" class="px-3 py-2 bg-white/10 hover:bg-white/20 text-white font-semibold text-xs rounded-xl transition flex items-center gap-1.5 border border-white/15" title="طباعة تقرير الإشراف">
-            <i class="fa-solid fa-print"></i>
+          <button onclick="window.print()" aria-label="طباعة تقرير الإشراف" class="px-2.5 sm:px-3 py-2 bg-white/10 hover:bg-white/20 text-white font-semibold text-xs rounded-xl transition flex items-center gap-1.5 border border-white/15" title="طباعة تقرير الإشراف">
+            <i class="fa-solid fa-print" aria-hidden="true"></i>
             <span class="hidden md:inline">طباعة</span>
           </button>
 
           <!-- زر تسجيل الخروج وحماية الجلسة -->
-          <button onclick="logoutAdmin()" class="px-3 py-2 bg-brand-maroon/20 hover:bg-brand-maroon text-rose-100 hover:text-white border border-brand-maroon/40 font-bold text-xs rounded-xl transition flex items-center gap-1.5" title="تسجيل الخروج وقفل اللوحة">
-            <i class="fa-solid fa-lock"></i>
+          <button onclick="logoutAdmin()" aria-label="تسجيل الخروج وقفل اللوحة" class="px-2.5 sm:px-3 py-2 bg-brand-maroon/20 hover:bg-brand-maroon text-rose-100 hover:text-white border border-brand-maroon/40 font-bold text-xs rounded-xl transition flex items-center gap-1.5" title="تسجيل الخروج وقفل اللوحة">
+            <i class="fa-solid fa-lock" aria-hidden="true"></i>
             <span class="hidden md:inline">قفل</span>
           </button>
         </div>
@@ -447,105 +592,106 @@
   </div>
 
   <!-- شريط التبويبات الرئيسي للوحة الإدارة -->
-  <nav class="bg-white border-b border-brand-beige/80 sticky top-20 z-30 shadow-sm no-print">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center space-x-reverse space-x-2 sm:space-x-3 overflow-x-auto py-2.5 custom-scrollbar">
+  <nav class="bg-white border-b border-brand-beige/80 shadow-sm no-print" aria-label="تبويبات لوحة الإدارة">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 lg:flex lg:flex-wrap lg:items-center gap-1.5 sm:gap-2 lg:gap-3 py-2.5">
         
-        <button onclick="switchAdminTab('initiatives')" id="adminTabBtn-initiatives" class="admin-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 whitespace-nowrap bg-brand-dark text-white shadow-sm">
-          <i class="fa-solid fa-folder-tree text-brand-sand"></i>
+        <button onclick="switchAdminTab('initiatives')" id="adminTabBtn-initiatives" class="admin-tab-btn px-2.5 sm:px-3.5 lg:px-4 py-2 rounded-xl text-[11px] sm:text-xs lg:text-sm font-black transition flex items-center justify-center lg:justify-start gap-1.5 sm:gap-2 text-center lg:text-right leading-tight lg:whitespace-nowrap bg-brand-dark text-white shadow-sm">
+          <i class="fa-solid fa-folder-tree text-brand-sand shrink-0" aria-hidden="true"></i>
           <span>سجل المبادرات والاعتماد</span>
-          <span id="badgeAdminInitCount" class="px-2 py-0.5 rounded-full text-[11px] bg-brand-brown text-white font-bold font-mono">0</span>
+          <span id="badgeAdminInitCount" class="px-2 py-0.5 rounded-full text-[11px] bg-brand-brown text-white font-bold font-mono shrink-0">0</span>
         </button>
 
-        <button onclick="switchAdminTab('teachers')" id="adminTabBtn-teachers" class="admin-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 whitespace-nowrap text-slate-600 hover:text-brand-dark hover:bg-brand-beige/30">
-          <i class="fa-solid fa-users-gear text-brand-brown"></i>
+        <button onclick="switchAdminTab('teachers')" id="adminTabBtn-teachers" class="admin-tab-btn px-2.5 sm:px-3.5 lg:px-4 py-2 rounded-xl text-[11px] sm:text-xs lg:text-sm font-bold transition flex items-center justify-center lg:justify-start gap-1.5 sm:gap-2 text-center lg:text-right leading-tight lg:whitespace-nowrap text-slate-600 hover:text-brand-dark bg-brand-cream/70 lg:bg-transparent border border-brand-beige/60 lg:border-transparent hover:bg-brand-beige/30">
+          <i class="fa-solid fa-users-gear text-brand-brown shrink-0" aria-hidden="true"></i>
           <span>إدارة حسابات منسوبات المدرسة</span>
-          <span id="badgeAdminTeachersCount" class="px-2 py-0.5 rounded-full text-[11px] bg-slate-100 text-slate-700 font-mono border border-brand-beige font-bold">0</span>
+          <span id="badgeAdminTeachersCount" class="px-2 py-0.5 rounded-full text-[11px] bg-slate-100 text-slate-700 font-mono border border-brand-beige font-bold shrink-0">0</span>
         </button>
 
-        <button onclick="switchAdminTab('admins')" id="adminTabBtn-admins" class="admin-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 whitespace-nowrap text-slate-600 hover:text-brand-dark hover:bg-brand-beige/30">
-          <i class="fa-solid fa-user-shield text-brand-brown"></i>
+        <button onclick="switchAdminTab('admins')" id="adminTabBtn-admins" class="admin-tab-btn px-2.5 sm:px-3.5 lg:px-4 py-2 rounded-xl text-[11px] sm:text-xs lg:text-sm font-bold transition flex items-center justify-center lg:justify-start gap-1.5 sm:gap-2 text-center lg:text-right leading-tight lg:whitespace-nowrap text-slate-600 hover:text-brand-dark bg-brand-cream/70 lg:bg-transparent border border-brand-beige/60 lg:border-transparent hover:bg-brand-beige/30">
+          <i class="fa-solid fa-user-shield text-brand-brown shrink-0" aria-hidden="true"></i>
           <span>إدارة المديرين</span>
-          <span id="badgeAdminAdminsCount" class="px-2 py-0.5 rounded-full text-[11px] bg-slate-100 text-slate-700 font-mono border border-brand-beige font-bold">0</span>
+          <span id="badgeAdminAdminsCount" class="px-2 py-0.5 rounded-full text-[11px] bg-slate-100 text-slate-700 font-mono border border-brand-beige font-bold shrink-0">0</span>
         </button>
 
-        <button onclick="switchAdminTab('passwords')" id="adminTabBtn-passwords" class="hidden admin-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 whitespace-nowrap text-slate-600 hover:text-brand-dark hover:bg-brand-beige/30 relative">
-          <i class="fa-solid fa-key text-brand-brown"></i>
+        <button onclick="switchAdminTab('passwords')" id="adminTabBtn-passwords" class="hidden admin-tab-btn px-2.5 sm:px-3.5 lg:px-4 py-2 rounded-xl text-[11px] sm:text-xs lg:text-sm font-bold transition flex items-center justify-center lg:justify-start gap-1.5 sm:gap-2 text-center lg:text-right leading-tight lg:whitespace-nowrap text-slate-600 hover:text-brand-dark bg-brand-cream/70 lg:bg-transparent border border-brand-beige/60 lg:border-transparent hover:bg-brand-beige/30 relative">
+          <i class="fa-solid fa-key text-brand-brown shrink-0" aria-hidden="true"></i>
           <span>طلبات استعادة كلمة السر</span>
-          <span id="badgeAdminPassRequests" class="px-2 py-0.5 rounded-full text-[11px] bg-brand-brown/20 text-brand-brown font-bold border border-brand-brown/40 font-mono">0</span>
+          <span id="badgeAdminPassRequests" class="px-2 py-0.5 rounded-full text-[11px] bg-brand-brown/20 text-brand-brown font-bold border border-brand-brown/40 font-mono shrink-0">0</span>
           <span id="pingPassRequests" class="hidden absolute top-1.5 left-1.5 w-2 h-2 bg-brand-maroon rounded-full animate-ping"></span>
         </button>
 
-        <button onclick="switchAdminTab('ideas')" id="adminTabBtn-ideas" class="admin-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 whitespace-nowrap text-slate-600 hover:text-brand-dark hover:bg-brand-beige/30">
-          <i class="fa-solid fa-lightbulb text-brand-brown"></i>
+        <button onclick="switchAdminTab('ideas')" id="adminTabBtn-ideas" class="admin-tab-btn px-2.5 sm:px-3.5 lg:px-4 py-2 rounded-xl text-[11px] sm:text-xs lg:text-sm font-bold transition flex items-center justify-center lg:justify-start gap-1.5 sm:gap-2 text-center lg:text-right leading-tight lg:whitespace-nowrap text-slate-600 hover:text-brand-dark bg-brand-cream/70 lg:bg-transparent border border-brand-beige/60 lg:border-transparent hover:bg-brand-beige/30">
+          <i class="fa-solid fa-lightbulb text-brand-brown shrink-0" aria-hidden="true"></i>
           <span>بنك الاحتياجات والأفكار</span>
-          <span id="badgeAdminIdeasCount" class="px-2 py-0.5 rounded-full text-[11px] bg-slate-100 text-slate-700 font-mono border border-brand-beige font-bold">0</span>
+          <span id="badgeAdminIdeasCount" class="px-2 py-0.5 rounded-full text-[11px] bg-slate-100 text-slate-700 font-mono border border-brand-beige font-bold shrink-0">0</span>
         </button>
 
       </div>
     </div>
   </nav>
+  </div>
 
   <!-- المحتوى الرئيسي للوحة الإدارة -->
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 w-full space-y-8">
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-8 flex-1 w-full space-y-6 sm:space-y-8">
     
     <!-- 1. قسم سجل المبادرات والاعتماد -->
-    <div id="adminSection-initiatives" class="space-y-8">
+    <div id="adminSection-initiatives" class="space-y-6 sm:space-y-8">
     
     <!-- بطاقات مؤشرات الأداء العليا (KPIs) للمدرسة ككل -->
-    <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
       
-      <div class="bg-white p-5 rounded-2xl border border-brand-beige/80 shadow-sm border-t-4 border-t-brand-dark space-y-2 hover:shadow-md transition">
+      <div class="bg-white p-3.5 sm:p-5 rounded-2xl border border-brand-beige/80 shadow-sm border-t-4 border-t-brand-dark space-y-1.5 sm:space-y-2 hover:shadow-md transition">
         <div class="flex items-center justify-between text-slate-500">
-          <span class="text-xs font-bold text-slate-700">إجمالي المبادرات</span>
-          <i class="fa-solid fa-folder-tree text-brand-dark text-base"></i>
+          <span class="text-[11px] sm:text-xs font-bold text-slate-700">إجمالي المبادرات</span>
+          <i class="fa-solid fa-folder-tree text-brand-dark text-sm sm:text-base"></i>
         </div>
-        <div id="kpiTotal" class="text-3xl font-black text-brand-dark">0</div>
-        <div class="text-[11px] text-slate-400">كافة مجالات المبادرات</div>
+        <div id="kpiTotal" class="text-2xl sm:text-3xl font-black text-brand-dark">0</div>
+        <div class="text-[10px] sm:text-[11px] text-slate-400">كافة مجالات المبادرات</div>
       </div>
 
-      <div class="bg-white p-5 rounded-2xl border border-brand-beige/80 shadow-sm border-t-4 border-t-brand-sand space-y-2 hover:shadow-md transition">
+      <div class="bg-white p-3.5 sm:p-5 rounded-2xl border border-brand-beige/80 shadow-sm border-t-4 border-t-brand-sand space-y-1.5 sm:space-y-2 hover:shadow-md transition">
         <div class="flex items-center justify-between text-[#916b43]">
-          <span class="text-xs font-bold">بانتظار المراجعة</span>
+          <span class="text-[11px] sm:text-xs font-bold">بانتظار المراجعة</span>
           <i class="fa-solid fa-clock-rotate-left"></i>
         </div>
-        <div id="kpiReview" class="text-3xl font-black text-[#916b43]">0</div>
-        <div class="text-[11px] text-[#916b43]/80 font-semibold">تتطلب قرار الإدارة</div>
+        <div id="kpiReview" class="text-2xl sm:text-3xl font-black text-[#916b43]">0</div>
+        <div class="text-[10px] sm:text-[11px] text-[#916b43]/80 font-semibold">تتطلب قرار الإدارة</div>
       </div>
 
-      <div class="bg-white p-5 rounded-2xl border border-brand-beige/80 shadow-sm border-t-4 border-t-brand-dark space-y-2 hover:shadow-md transition">
+      <div class="bg-white p-3.5 sm:p-5 rounded-2xl border border-brand-beige/80 shadow-sm border-t-4 border-t-brand-dark space-y-1.5 sm:space-y-2 hover:shadow-md transition">
         <div class="flex items-center justify-between text-brand-dark">
-          <span class="text-xs font-bold">قيد التنفيذ والمتابعة</span>
+          <span class="text-[11px] sm:text-xs font-bold">قيد التنفيذ والمتابعة</span>
           <i class="fa-solid fa-person-running"></i>
         </div>
-        <div id="kpiProgress" class="text-3xl font-black text-brand-dark">0</div>
-        <div class="text-[11px] text-brand-dark/80 font-semibold">تُطبّق في الميدان</div>
+        <div id="kpiProgress" class="text-2xl sm:text-3xl font-black text-brand-dark">0</div>
+        <div class="text-[10px] sm:text-[11px] text-brand-dark/80 font-semibold">تُطبّق في الميدان</div>
       </div>
 
-      <div class="bg-white p-5 rounded-2xl border border-brand-beige/80 shadow-sm border-t-4 border-t-brand-midgreen space-y-2 hover:shadow-md transition">
+      <div class="bg-white p-3.5 sm:p-5 rounded-2xl border border-brand-beige/80 shadow-sm border-t-4 border-t-brand-midgreen space-y-1.5 sm:space-y-2 hover:shadow-md transition">
         <div class="flex items-center justify-between text-brand-midgreen">
-          <span class="text-xs font-bold">مكتملة ومحققة للأثر</span>
+          <span class="text-[11px] sm:text-xs font-bold">مكتملة ومحققة للأثر</span>
           <i class="fa-solid fa-circle-check"></i>
         </div>
-        <div id="kpiCompleted" class="text-3xl font-black text-brand-midgreen">0</div>
-        <div class="text-[11px] text-brand-midgreen/80 font-semibold">استكملت الأهداف 100%</div>
+        <div id="kpiCompleted" class="text-2xl sm:text-3xl font-black text-brand-midgreen">0</div>
+        <div class="text-[10px] sm:text-[11px] text-brand-midgreen/80 font-semibold">استكملت الأهداف 100%</div>
       </div>
 
     </section>
 
     <!-- الرسوم البيانية الإحصائية (Chart.js) -->
-    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6 no-print">
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 no-print">
       
       <!-- مخطط توزيع الحالات -->
-      <div class="bg-white p-6 rounded-3xl border border-brand-beige/80 shadow-sm space-y-4">
-        <div class="flex items-center justify-between border-b border-brand-beige/60 pb-3">
-          <h3 class="font-bold text-sm text-brand-dark flex items-center gap-2">
+      <div class="bg-white p-4 sm:p-6 rounded-2xl sm:rounded-3xl border border-brand-beige/80 shadow-sm space-y-4 min-w-0">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-brand-beige/60 pb-3">
+          <h3 class="font-bold text-xs sm:text-sm text-brand-dark flex items-center gap-2">
             <i class="fa-solid fa-chart-pie text-brand-brown"></i>
             <span>توزيع المبادرات حسب دورة الحياة والحالة</span>
           </h3>
           <span class="text-xs text-brand-brown font-semibold">نسب فورية</span>
         </div>
-        <div class="h-64 relative flex items-center justify-center">
+        <div class="h-56 sm:h-64 relative flex items-center justify-center min-w-0">
           <canvas id="statusChart"></canvas>
           <div id="statusChartEmpty" class="hidden text-center text-slate-400 text-xs py-8">
             <i class="fa-solid fa-chart-pie text-3xl mb-2 text-slate-300 block"></i>
@@ -555,15 +701,15 @@
       </div>
 
       <!-- مخطط توزيع المسارات والتصنيفات -->
-      <div class="bg-white p-6 rounded-3xl border border-brand-beige/80 shadow-sm space-y-4">
-        <div class="flex items-center justify-between border-b border-brand-beige/60 pb-3">
-          <h3 class="font-bold text-sm text-brand-dark flex items-center gap-2">
+      <div class="bg-white p-4 sm:p-6 rounded-2xl sm:rounded-3xl border border-brand-beige/80 shadow-sm space-y-4 min-w-0">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-brand-beige/60 pb-3">
+          <h3 class="font-bold text-xs sm:text-sm text-brand-dark flex items-center gap-2">
             <i class="fa-solid fa-chart-simple text-brand-brown"></i>
             <span>توزيع المبادرات حسب المسارات التعليمية</span>
           </h3>
           <span class="text-xs text-brand-brown font-semibold">الأنشطة المدرسية</span>
         </div>
-        <div class="h-64 relative flex items-center justify-center">
+        <div class="h-56 sm:h-64 relative flex items-center justify-center min-w-0">
           <canvas id="categoryChart"></canvas>
           <div id="categoryChartEmpty" class="hidden text-center text-slate-400 text-xs py-8">
             <i class="fa-solid fa-chart-simple text-3xl mb-2 text-slate-300 block"></i>
@@ -575,18 +721,18 @@
     </section>
 
     <!-- شريط البحث والفلترة المتقدم للإدارة وأزرار التحكم والتصدير -->
-    <section class="bg-white p-5 rounded-3xl border border-brand-beige/80 shadow-sm space-y-4 no-print">
-      <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-3">
+    <section class="bg-white p-4 sm:p-5 rounded-2xl sm:rounded-3xl border border-brand-beige/80 shadow-sm space-y-4 no-print">
+      <div class="flex flex-col lg:flex-row justify-between items-stretch lg:items-center gap-3">
         
         <!-- حقل البحث النصي المباشر -->
         <div class="relative w-full lg:w-96">
           <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-          <input type="text" id="adminSearchInput" oninput="renderAdminTable()" placeholder="ابحثي بالعنوان، المعلمة، أو المسار..." class="w-full pr-9 pl-4 py-2 bg-brand-cream/40 border border-brand-beige rounded-xl text-xs focus:outline-none focus:border-brand-brown focus:ring-2 focus:ring-brand-brown/20 transition">
+          <input type="text" id="adminSearchInput" oninput="renderAdminTable()" placeholder="ابحثي بالعنوان، المعلمة، أو المسار..." class="w-full pr-9 pl-4 py-2.5 bg-brand-cream/40 border border-brand-beige rounded-xl text-xs focus:outline-none focus:border-brand-brown focus:ring-2 focus:ring-brand-brown/20 transition">
         </div>
 
         <!-- فلاتر الحالة والمسار وعدد النتائج -->
-        <div class="flex flex-wrap items-center gap-2 w-full lg:w-auto">
-          <select id="filterStatusSelect" onchange="renderAdminTable()" class="px-3 py-2 bg-brand-cream/40 border border-brand-beige rounded-xl text-xs font-bold focus:outline-none focus:border-brand-brown">
+        <div class="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2 w-full lg:w-auto">
+          <select id="filterStatusSelect" onchange="renderAdminTable()" class="w-full sm:w-auto px-3 py-2 bg-brand-cream/40 border border-brand-beige rounded-xl text-xs font-bold focus:outline-none focus:border-brand-brown">
             <option value="all">كافة الحالات</option>
             <option value="قيد المراجعة">بانتظار المراجعة</option>
             <option value="قيد التنفيذ">قيد التنفيذ</option>
@@ -594,7 +740,7 @@
             <option value="تحتاج تعديل">تحتاج تعديل</option>
           </select>
 
-          <select id="filterCategorySelect" onchange="renderAdminTable()" class="px-3 py-2 bg-brand-cream/40 border border-brand-beige rounded-xl text-xs font-bold focus:outline-none focus:border-brand-brown">
+          <select id="filterCategorySelect" onchange="renderAdminTable()" class="w-full sm:w-auto px-3 py-2 bg-brand-cream/40 border border-brand-beige rounded-xl text-xs font-bold focus:outline-none focus:border-brand-brown">
             <option value="all">كافة المجالات</option>
             <option value="التعليم والتعلم">التعليم والتعلم</option>
             <option value="الذكاء الاصطناعي والتقنيات الحديثة">الذكاء الاصطناعي والتقنيات الحديثة</option>
@@ -606,17 +752,17 @@
             <option value="الإدارة المدرسية والشراكة المجتمعية">الإدارة المدرسية والشراكة المجتمعية</option>
           </select>
 
-          <span id="filteredCountBadge" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-brand-brown text-white font-mono">0 مبادرة</span>
+          <span id="filteredCountBadge" class="inline-flex justify-center px-3 py-2 rounded-xl text-xs font-bold bg-brand-brown text-white font-mono">0 مبادرة</span>
         </div>
 
       </div>
 
       <!-- أزرار الإجراءات الرسمية والتصدير وحفظ النسخ الاحتياطية -->
-      <div class="pt-3 border-t border-brand-beige/60 flex flex-wrap items-center justify-between gap-2.5">
+      <div class="pt-3 border-t border-brand-beige/60 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-2.5">
         
-        <div class="flex flex-wrap items-center gap-2">
+        <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
           <!-- زر إضافة مبادرة جديدة -->
-          <button onclick="openAddInitiativeModalAdmin()" class="px-4 py-2 bg-brand-brown hover:bg-[#a17045] text-white font-bold text-xs rounded-xl shadow-md shadow-brand-brown/25 transition flex items-center gap-1.5">
+          <button onclick="openAddInitiativeModalAdmin()" class="col-span-2 sm:col-span-1 justify-center px-4 py-2.5 bg-brand-brown hover:bg-[#a17045] text-white font-bold text-xs rounded-xl shadow-md shadow-brand-brown/25 transition flex items-center gap-1.5">
             <i class="fa-solid fa-plus-circle"></i>
             <span>+ إضافة مبادرة جديدة</span>
           </button>
@@ -628,40 +774,40 @@
           </button>
 
           <!-- زر تصدير ملف Excel / CSV -->
-          <button onclick="exportToCSV()" class="px-3.5 py-2 bg-brand-midgreen hover:bg-[#366c63] text-white font-bold text-xs rounded-xl shadow-sm transition flex items-center gap-1.5" title="تصدير جدول المبادرات كملف Excel / CSV">
+          <button onclick="exportToCSV()" class="justify-center px-3.5 py-2.5 bg-brand-midgreen hover:bg-[#366c63] text-white font-bold text-xs rounded-xl shadow-sm transition flex items-center gap-1.5" title="تصدير جدول المبادرات كملف Excel / CSV">
             <i class="fa-solid fa-file-csv"></i>
             <span>تصدير Excel / CSV</span>
           </button>
 
           <!-- زر إدراج نماذج معتمدة للمدرسة -->
-          <button onclick="insertSampleInitiativesAdmin()" class="px-3.5 py-2 bg-brand-brown/15 hover:bg-brand-brown hover:text-white text-brand-brown border border-brand-brown/40 font-bold text-xs rounded-xl transition flex items-center gap-1.5" title="إدراج المبادرات النموذجية المعتمدة بالثانوية الرابعة">
+          <button onclick="insertSampleInitiativesAdmin()" class="justify-center px-3.5 py-2.5 bg-brand-brown/15 hover:bg-brand-brown hover:text-white text-brand-brown border border-brand-brown/40 font-bold text-xs rounded-xl transition flex items-center gap-1.5" title="إدراج المبادرات النموذجية المعتمدة بالثانوية الرابعة">
             <i class="fa-solid fa-wand-magic-sparkles"></i>
             <span>نماذج معتمدة</span>
           </button>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2">
+        <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
           <!-- تصدير نسخة احتياطية JSON -->
-          <button onclick="exportDatabaseJSON()" class="px-3 py-2 bg-white hover:bg-brand-beige/40 text-slate-700 border border-brand-beige font-semibold text-xs rounded-xl transition flex items-center gap-1" title="تصدير نسخة احتياطية كاملة JSON">
+          <button onclick="exportDatabaseJSON()" class="justify-center px-3 py-2.5 bg-white hover:bg-brand-beige/40 text-slate-700 border border-brand-beige font-semibold text-xs rounded-xl transition flex items-center gap-1" title="تصدير نسخة احتياطية كاملة JSON">
             <i class="fa-solid fa-download"></i>
             <span>نسخة احتياطية</span>
           </button>
 
           <!-- استيراد نسخة احتياطية JSON -->
-          <label class="px-3 py-2 bg-white hover:bg-brand-beige/40 text-slate-700 border border-brand-beige font-semibold text-xs rounded-xl transition flex items-center gap-1 cursor-pointer" title="استيراد نسخة احتياطية JSON">
+          <label class="justify-center px-3 py-2.5 bg-white hover:bg-brand-beige/40 text-slate-700 border border-brand-beige font-semibold text-xs rounded-xl transition flex items-center gap-1 cursor-pointer" title="استيراد نسخة احتياطية JSON">
             <i class="fa-solid fa-upload"></i>
             <span>استعادة</span>
             <input type="file" id="importJsonFileInput" accept=".json" onchange="importDatabaseJSON(this)" class="hidden">
           </label>
 
           <!-- زر مسح وتصفير المبادرات -->
-          <button onclick="resetAllInitiativesAdmin()" class="px-3 py-2 bg-brand-maroon/15 hover:bg-brand-maroon hover:text-white text-brand-maroon border border-brand-maroon/30 font-bold text-xs rounded-xl transition flex items-center gap-1" title="مسح المبادرات فقط">
+          <button onclick="resetAllInitiativesAdmin()" class="justify-center px-3 py-2.5 bg-brand-maroon/15 hover:bg-brand-maroon hover:text-white text-brand-maroon border border-brand-maroon/30 font-bold text-xs rounded-xl transition flex items-center gap-1" title="مسح المبادرات فقط">
             <i class="fa-solid fa-eraser"></i>
             <span>تصفير المبادرات</span>
           </button>
 
           <!-- زر الحذف والتصفير الشامل لقاعدة البيانات -->
-          <button onclick="resetEntireSystemDatabaseAdmin()" class="px-3 py-2 bg-brand-maroon hover:bg-[#97242f] text-white font-black text-xs rounded-xl shadow-md transition flex items-center gap-1" title="حذف وتصفير شامل لكافة البيانات للبدء من الصفر">
+          <button onclick="resetEntireSystemDatabaseAdmin()" class="justify-center px-3 py-2.5 bg-brand-maroon hover:bg-[#97242f] text-white font-black text-xs rounded-xl shadow-md transition flex items-center gap-1" title="حذف وتصفير شامل لكافة البيانات للبدء من الصفر">
             <i class="fa-solid fa-triangle-exclamation"></i>
             <span>حذف وتصفير شامل</span>
           </button>
@@ -671,18 +817,18 @@
     </section>
 
     <!-- جدول إدارة المبادرات والاعتماد -->
-    <section class="bg-white rounded-3xl border border-brand-beige/80 shadow-sm overflow-hidden">
+    <section class="bg-white rounded-2xl sm:rounded-3xl border border-brand-beige/80 shadow-sm overflow-hidden">
       
-      <div class="p-4 border-b border-brand-beige/60 flex justify-between items-center bg-brand-cream/40">
+      <div class="p-4 border-b border-brand-beige/60 flex flex-wrap justify-between items-center gap-2 bg-brand-cream/40">
         <h3 class="font-black text-sm text-brand-dark flex items-center gap-2">
           <i class="fa-solid fa-list-check text-brand-brown"></i>
           <span>سجل المبادرات النوعية للاعتماد والمتابعة</span>
         </h3>
-        <span class="text-xs text-slate-500 font-medium">انقري زر "مراجعة" لاتخاذ القرار الإداري</span>
+        <span class="text-[11px] sm:text-xs text-slate-500 font-medium">انقري زر "مراجعة" لاتخاذ القرار الإداري</span>
       </div>
 
-      <div class="overflow-x-auto">
-        <table class="w-full text-right text-xs">
+      <div tabindex="0" role="region" aria-label="سجل المبادرات النوعية للاعتماد والمتابعة" class="table-wrapper custom-scrollbar">
+        <table class="responsive-table w-full text-right text-xs">
           <thead class="bg-brand-dark text-white font-bold">
             <tr>
               <th class="p-4 min-w-[90px]">الكود</th>
@@ -708,26 +854,26 @@
     <div id="adminSection-teachers" class="hidden space-y-6">
       
       <!-- كرت الهيدر والأزرار -->
-      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-6 rounded-3xl border border-brand-beige/80 shadow-sm">
+      <div class="flex flex-col lg:flex-row justify-between items-stretch lg:items-center gap-4 bg-white p-4 sm:p-6 rounded-2xl sm:rounded-3xl border border-brand-beige/80 shadow-sm">
         <div>
           <span class="text-xs px-2.5 py-0.5 rounded-full bg-brand-brown/15 text-brand-brown font-bold border border-brand-brown/30">منظومة المستخدمين</span>
-          <h2 class="text-xl font-black text-brand-dark mt-1">سجل حسابات منسوبات المدرسة بالثانوية الرابعة</h2>
+          <h2 class="text-lg sm:text-xl font-black text-brand-dark mt-1">سجل حسابات منسوبات المدرسة بالثانوية الرابعة</h2>
           <p class="text-xs text-slate-600 mt-0.5">إدارة حسابات منسوبات المدرسة، تعيين كلمات المرور المشفرة SHA-256، والتحكم بالصلاحيات.</p>
         </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <button onclick="openAddTeacherModal()" class="px-4 py-2.5 bg-brand-brown hover:bg-[#a17045] text-white font-bold text-xs rounded-xl shadow-md shadow-brand-brown/20 transition flex items-center gap-1.5">
+        <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
+          <button onclick="openAddTeacherModal()" class="col-span-2 sm:col-span-1 justify-center px-4 py-2.5 bg-brand-brown hover:bg-[#a17045] text-white font-bold text-xs rounded-xl shadow-md shadow-brand-brown/20 transition flex items-center gap-1.5">
             <i class="fa-solid fa-user-plus"></i>
             <span>+ إضافة حساب منسوبة</span>
           </button>
-          <button onclick="syncAndHarvestTeachersAdmin()" class="px-3.5 py-2.5 bg-brand-dark/10 hover:bg-brand-dark hover:text-white text-brand-dark font-bold text-xs rounded-xl transition flex items-center gap-1.5" title="مزامنة واكتشاف كافة المنسوبات من المبادرات والطلبات">
+          <button onclick="syncAndHarvestTeachersAdmin()" class="justify-center px-3.5 py-2.5 bg-brand-dark/10 hover:bg-brand-dark hover:text-white text-brand-dark font-bold text-xs rounded-xl transition flex items-center gap-1.5" title="مزامنة واكتشاف كافة المنسوبات من المبادرات والطلبات">
             <i class="fa-solid fa-arrows-rotate"></i>
-            <span>مزامنة واكتشاف المنسوبات</span>
+            <span>مزامنة المنسوبات</span>
           </button>
-          <button onclick="renderTeachersTable(); showToast('تم تحديث قائمة منسوبات المدرسة', 'success');" class="px-3.5 py-2.5 bg-white hover:bg-brand-beige/30 text-slate-700 font-bold text-xs rounded-xl transition flex items-center gap-1.5 border border-brand-beige">
+          <button onclick="renderTeachersTable(); showToast('تم تحديث قائمة منسوبات المدرسة', 'success');" class="justify-center px-3.5 py-2.5 bg-white hover:bg-brand-beige/30 text-slate-700 font-bold text-xs rounded-xl transition flex items-center gap-1.5 border border-brand-beige">
             <i class="fa-solid fa-rotate"></i>
             <span>تحديث</span>
           </button>
-          <button onclick="resetAllTeachersAdmin()" class="px-3 py-2.5 bg-brand-maroon/15 hover:bg-brand-maroon hover:text-white text-brand-maroon border border-brand-maroon/30 font-bold text-xs rounded-xl transition flex items-center gap-1.5" title="تصفير وحذف كافة حسابات منسوبات المدرسة">
+          <button onclick="resetAllTeachersAdmin()" class="col-span-2 sm:col-span-1 justify-center px-3 py-2.5 bg-brand-maroon/15 hover:bg-brand-maroon hover:text-white text-brand-maroon border border-brand-maroon/30 font-bold text-xs rounded-xl transition flex items-center gap-1.5" title="تصفير وحذف كافة حسابات منسوبات المدرسة">
             <i class="fa-solid fa-trash-can"></i>
             <span>تصفير الحسابات</span>
           </button>
@@ -735,17 +881,17 @@
       </div>
 
       <!-- جدول حسابات المعلمات -->
-      <div class="bg-white rounded-3xl border border-brand-beige/80 shadow-sm overflow-hidden">
-        <div class="p-4 border-b border-brand-beige/60 flex justify-between items-center bg-brand-cream/40">
+      <div class="bg-white rounded-2xl sm:rounded-3xl border border-brand-beige/80 shadow-sm overflow-hidden">
+        <div class="p-4 border-b border-brand-beige/60 flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-3 bg-brand-cream/40">
           <div class="relative w-full sm:w-80">
             <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-            <input type="text" id="searchTeachersInput" oninput="renderTeachersTable()" placeholder="ابحثي بالاسم، اسم المستخدم، أو التخصص..." class="w-full pr-9 pl-4 py-2 bg-white border border-brand-beige rounded-xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-brand-brown">
+            <input type="text" id="searchTeachersInput" oninput="renderTeachersTable()" placeholder="ابحثي بالاسم، اسم المستخدم، أو التخصص..." class="w-full pr-9 pl-4 py-2.5 bg-white border border-brand-beige rounded-xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-brand-brown">
           </div>
-          <span id="teachersCountBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-brand-brown text-white font-mono">0 منسوبة</span>
+          <span id="teachersCountBadge" class="inline-flex justify-center self-start sm:self-auto px-3 py-1.5 rounded-full text-xs font-bold bg-brand-brown text-white font-mono">0 منسوبة</span>
         </div>
 
-        <div class="overflow-x-auto">
-          <table class="w-full text-right text-xs">
+        <div tabindex="0" role="region" aria-label="سجل حسابات منسوبات المدرسة" class="table-wrapper custom-scrollbar">
+          <table class="responsive-table w-full text-right text-xs">
             <thead class="bg-brand-dark text-white font-bold">
               <tr>
                 <th class="p-4 min-w-[90px]">كود الحساب</th>
@@ -769,21 +915,21 @@
     <!-- 3. قسم طلبات استعادة وتغيير كلمة السر -->
     <!-- 3. قسم إدارة حسابات المديرين -->
     <div id="adminSection-admins" class="hidden space-y-6">
-      <div class="bg-white rounded-3xl border border-brand-beige/80 shadow-sm overflow-hidden">
-        <div class="p-5 sm:p-6 border-b border-brand-beige/70 flex flex-col sm:flex-row gap-4 sm:items-center sm:justify-between">
+      <div class="bg-white rounded-2xl sm:rounded-3xl border border-brand-beige/80 shadow-sm overflow-hidden">
+        <div class="p-4 sm:p-6 border-b border-brand-beige/70 flex flex-col sm:flex-row gap-4 sm:items-center sm:justify-between">
           <div>
             <h2 class="font-black text-brand-dark text-base">إدارة حسابات المديرين</h2>
             <p class="text-xs text-slate-500 mt-1">إنشاء المديرين وتفعيلهم وتعطيلهم وتغيير كلمات مرورهم من خلال Supabase.</p>
           </div>
-          <button onclick="openAddAdminModal()" class="px-4 py-2.5 bg-brand-brown hover:bg-[#a17045] text-white font-bold text-xs rounded-xl shadow-md transition inline-flex items-center justify-center gap-2">
+          <button onclick="openAddAdminModal()" class="w-full sm:w-auto px-4 py-2.5 bg-brand-brown hover:bg-[#a17045] text-white font-bold text-xs rounded-xl shadow-md transition inline-flex items-center justify-center gap-2">
             <i class="fa-solid fa-user-plus"></i>
             إضافة مدير
           </button>
         </div>
-        <div class="p-4 sm:p-6">
-          <div id="adminAccountsState" class="hidden mb-4 rounded-xl px-4 py-3 text-xs font-bold"></div>
-          <div class="overflow-x-auto">
-            <table class="w-full text-right min-w-[760px]">
+        <div class="p-0 sm:p-6">
+          <div id="adminAccountsState" class="hidden m-4 sm:m-0 sm:mb-4 rounded-xl px-4 py-3 text-xs font-bold"></div>
+          <div tabindex="0" role="region" aria-label="إدارة حسابات المديرين" class="table-wrapper custom-scrollbar">
+            <table class="responsive-table w-full text-right min-w-[760px]">
               <thead>
                 <tr class="border-b border-brand-beige/70 text-[11px] text-slate-500">
                   <th class="px-3 py-3 font-black">المدير</th>
@@ -803,10 +949,10 @@
 
     <div id="adminSection-passwords" class="hidden space-y-6">
       
-      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-6 rounded-3xl border border-brand-beige/80 shadow-sm">
+      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-4 sm:p-6 rounded-2xl sm:rounded-3xl border border-brand-beige/80 shadow-sm">
         <div>
           <span class="text-xs px-2.5 py-0.5 rounded-full bg-brand-brown/15 text-brand-brown font-bold border border-brand-brown/30">أمن وحماية الحسابات</span>
-          <h2 class="text-xl font-black text-brand-dark mt-1">طلبات استعادة وتغيير كلمة السر الواردة</h2>
+          <h2 class="text-lg sm:text-xl font-black text-brand-dark mt-1">طلبات استعادة وتغيير كلمة السر الواردة</h2>
           <p class="text-xs text-slate-600 mt-0.5">الطلبات المرسلة من المعلمات اللاتي نسين كلمات المرور لتحديثها واعتمادها مباشرة.</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
@@ -830,9 +976,9 @@
       </div>
 
       <!-- جدول الطلبات -->
-      <div class="bg-white rounded-3xl border border-brand-beige/80 shadow-sm overflow-hidden">
-        <div class="overflow-x-auto">
-          <table class="w-full text-right text-xs">
+      <div class="bg-white rounded-2xl sm:rounded-3xl border border-brand-beige/80 shadow-sm overflow-hidden">
+        <div tabindex="0" role="region" aria-label="طلبات استعادة وتغيير كلمة السر" class="table-wrapper custom-scrollbar">
+          <table class="responsive-table w-full text-right text-xs">
             <thead class="bg-brand-dark text-white font-bold">
               <tr>
                 <th class="p-4 min-w-[90px]">كود الطلب</th>
@@ -856,22 +1002,22 @@
 
     <!-- 4. قسم بنك الاحتياجات والأفكار -->
     <div id="adminSection-ideas" class="hidden space-y-6">
-      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-6 rounded-3xl border border-brand-beige/80 shadow-sm">
+      <div class="flex flex-col lg:flex-row justify-between items-stretch lg:items-center gap-4 bg-white p-4 sm:p-6 rounded-2xl sm:rounded-3xl border border-brand-beige/80 shadow-sm">
         <div>
           <span class="text-xs px-2.5 py-0.5 rounded-full bg-brand-brown/15 text-brand-brown font-bold border border-brand-brown/30">بنك الأفكار والاحتياجات</span>
-          <h2 class="text-xl font-black text-brand-dark mt-1">بنك الاحتياجات والأفكار المدرسية</h2>
+          <h2 class="text-lg sm:text-xl font-black text-brand-dark mt-1">بنك الاحتياجات والأفكار المدرسية</h2>
           <p class="text-xs text-slate-600 mt-0.5">طرح الاحتياجات والأفكار النوعية من الإدارة المدرسية لتتبناها منسوبات المدرسة في مبادراتهن.</p>
         </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <button onclick="openAddIdeaModalAdmin()" class="px-4 py-2.5 bg-brand-brown hover:bg-[#a17045] text-white font-bold text-xs rounded-xl shadow-md transition flex items-center gap-1.5">
+        <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
+          <button onclick="openAddIdeaModalAdmin()" class="col-span-2 sm:col-span-1 justify-center px-4 py-2.5 bg-brand-brown hover:bg-[#a17045] text-white font-bold text-xs rounded-xl shadow-md transition flex items-center gap-1.5">
             <i class="fa-solid fa-plus-circle"></i>
             <span>+ طرح فكرة / احتياج جديد</span>
           </button>
-          <button onclick="clearAllIdeasAdmin()" class="px-3.5 py-2.5 bg-brand-maroon/15 hover:bg-brand-maroon hover:text-white text-brand-maroon border border-brand-maroon/30 font-bold text-xs rounded-xl transition flex items-center gap-1.5" title="حذف وتفريغ كافة الأفكار من البنك نهائياً">
+          <button onclick="clearAllIdeasAdmin()" class="justify-center px-3.5 py-2.5 bg-brand-maroon/15 hover:bg-brand-maroon hover:text-white text-brand-maroon border border-brand-maroon/30 font-bold text-xs rounded-xl transition flex items-center gap-1.5" title="حذف وتفريغ كافة الأفكار من البنك نهائياً">
             <i class="fa-solid fa-trash-can"></i>
             <span>تفريغ البنك</span>
           </button>
-          <button onclick="renderAdminIdeas(); showToast('تم تحديث بنك الأفكار', 'success');" class="px-3.5 py-2.5 bg-white hover:bg-brand-beige/30 text-slate-700 font-bold text-xs rounded-xl transition flex items-center gap-1.5 border border-brand-beige">
+          <button onclick="renderAdminIdeas(); showToast('تم تحديث بنك الأفكار', 'success');" class="justify-center px-3.5 py-2.5 bg-white hover:bg-brand-beige/30 text-slate-700 font-bold text-xs rounded-xl transition flex items-center gap-1.5 border border-brand-beige">
             <i class="fa-solid fa-rotate"></i>
             <span>تحديث</span>
           </button>
@@ -879,9 +1025,9 @@
       </div>
 
       <!-- جدول بنك الأفكار -->
-      <div class="bg-white rounded-3xl border border-brand-beige/80 shadow-sm overflow-hidden">
-        <div class="overflow-x-auto">
-          <table class="w-full text-right text-xs">
+      <div class="bg-white rounded-2xl sm:rounded-3xl border border-brand-beige/80 shadow-sm overflow-hidden">
+        <div tabindex="0" role="region" aria-label="بنك الاحتياجات والأفكار المدرسية" class="table-wrapper custom-scrollbar">
+          <table class="responsive-table w-full text-right text-xs">
             <thead class="bg-brand-dark text-white font-bold">
               <tr>
                 <th class="p-4 min-w-[90px]">الكود</th>
@@ -951,26 +1097,26 @@
       </div>
 
       <!-- أزرار اتخاذ القرار الإداري -->
-      <div class="pt-4 border-t border-brand-beige/60 flex flex-wrap items-center justify-between gap-2.5">
+      <div class="pt-4 border-t border-brand-beige/60 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-2.5">
         <div class="flex items-center gap-2">
-          <a id="modalPrintOfficialBtn" href="#" target="_blank" class="px-3.5 py-2 bg-white hover:bg-brand-beige/30 text-slate-700 border border-brand-beige font-bold text-xs rounded-xl transition flex items-center gap-1.5">
+          <a id="modalPrintOfficialBtn" href="#" target="_blank" class="w-full sm:w-auto justify-center px-3.5 py-2 bg-white hover:bg-brand-beige/30 text-slate-700 border border-brand-beige font-bold text-xs rounded-xl transition flex items-center gap-1.5">
             <i class="fa-solid fa-print"></i>
             <span>طباعة ملف المبادرة</span>
           </a>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2">
-          <button onclick="applyDecision('تحتاج تعديل')" class="px-4 py-2 bg-brand-maroon/15 hover:bg-brand-maroon hover:text-white text-brand-maroon border border-brand-maroon/30 font-bold text-xs rounded-xl transition flex items-center gap-1.5">
+        <div class="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2">
+          <button onclick="applyDecision('تحتاج تعديل')" class="justify-center px-4 py-2 bg-brand-maroon/15 hover:bg-brand-maroon hover:text-white text-brand-maroon border border-brand-maroon/30 font-bold text-xs rounded-xl transition flex items-center gap-1.5">
             <i class="fa-solid fa-pen-ruler"></i>
             <span>تحتاج تعديل</span>
           </button>
 
-          <button onclick="applyDecision('قيد التنفيذ')" class="px-4 py-2 bg-brand-dark hover:bg-[#163a35] text-white font-bold text-xs rounded-xl shadow-md transition flex items-center gap-1.5">
+          <button onclick="applyDecision('قيد التنفيذ')" class="justify-center px-4 py-2 bg-brand-dark hover:bg-[#163a35] text-white font-bold text-xs rounded-xl shadow-md transition flex items-center gap-1.5">
             <i class="fa-solid fa-play"></i>
             <span>اعتماد وقيد التنفيذ</span>
           </button>
 
-          <button onclick="applyDecision('مكتملة')" class="px-5 py-2 bg-brand-midgreen hover:bg-[#366c63] text-white font-bold text-xs rounded-xl shadow-md transition flex items-center gap-1.5">
+          <button onclick="applyDecision('مكتملة')" class="justify-center px-5 py-2 bg-brand-midgreen hover:bg-[#366c63] text-white font-bold text-xs rounded-xl shadow-md transition flex items-center gap-1.5">
             <i class="fa-solid fa-circle-check"></i>
             <span>اعتماد كمكتملة 100%</span>
           </button>
@@ -1353,7 +1499,7 @@
 
   <!-- نافذة إضافة/تعديل مدير -->
   <div id="adminAccountModal" class="fixed inset-0 bg-brand-dark/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-brand-beige space-y-5">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-5 sm:p-7 shadow-2xl border border-brand-beige space-y-5 max-h-[90dvh] overflow-y-auto custom-scrollbar">
       <div class="flex justify-between items-center border-b border-brand-beige/60 pb-3">
         <div>
           <h3 id="adminAccountModalTitle" class="font-black text-sm text-brand-dark">إضافة مدير جديد</h3>
@@ -1391,7 +1537,7 @@
 
   <!-- نافذة تغيير كلمة سر الإدارة عبر Supabase Auth -->
   <div id="adminChangePasswordModal" class="fixed inset-0 bg-brand-dark/75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-brand-beige space-y-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-5 sm:p-7 shadow-2xl border border-brand-beige space-y-4 max-h-[90dvh] overflow-y-auto custom-scrollbar">
       <div class="flex justify-between items-center border-b border-brand-beige/60 pb-3">
         <div>
           <h3 class="font-black text-sm text-brand-dark">تغيير كلمة سر الإدارة</h3>
@@ -1463,25 +1609,7 @@
 
 
   <!-- التذييل الموحد للمنصة -->
-  <footer class="bg-brand-dark text-white border-t border-white/10 mt-16 py-6 no-print">
-    <div class="max-w-7xl mx-auto px-4 text-center space-y-2">
-      <div class="flex flex-wrap items-center justify-center gap-2 text-xs font-bold text-brand-beige">
-        <span>الثانوية الرابعة بالجبيل</span>
-        <span>•</span>
-        <span>حاضنة المبادرات النوعية بالثانوية الرابعة</span>
-        <span>•</span>
-        <span>مديرة المدرسة: فريدة بنت سعود العتيبي</span>
-      </div>
-      <div class="pt-1 flex flex-wrap items-center justify-center gap-2 text-[10px] text-white/45">
-        <span>تم الإعداد والتصميم بواسطة: أوس للخدمات التقنية</span>
-        <span>•</span>
-        <a href="https://wa.me/970568368357" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-white/55 hover:text-white transition" title="التواصل عبر واتساب">
-          <i class="fa-brands fa-whatsapp text-[11px]"></i>
-          <span>واتساب</span>
-        </a>
-      </div>
-    </div>
-  </footer>
+  <footer class="bg-brand-dark text-white border-t border-white/10 mt-16 py-4 no-print"></footer>
 
 
   <!-- المحرك البرمجي للوحة الإدارة (JavaScript) -->
@@ -1673,6 +1801,32 @@
       }
     }
 
+    function clearAllAuthStorage() {
+      const keys = [
+        SchoolDB?.KEYS?.ADMIN_SESSION,
+        SchoolDB?.KEYS?.ADMIN_AUTH,
+        SchoolDB?.KEYS?.USER_SESSION,
+        SchoolDB?.KEYS?.CURRENT_USER,
+        'moe_school4_v3_admin_session',
+        'moe_school4_v3_admin_authenticated',
+        'moe_school4_v3_admin_auth',
+        'moe_school4_v3_session',
+        'moe_school4_v3_current_user',
+        'moe_school4_session',
+        'moe_school4_current_user'
+      ].filter(Boolean);
+      for (const k of keys) {
+        try { localStorage.removeItem(k); } catch (e) {}
+        try { sessionStorage.removeItem(k); } catch (e) {}
+      }
+    }
+
+    function revealAdminPage() {
+      document.body.classList.remove('auth-pending');
+      const gate = document.getElementById('authGateOverlay');
+      if (gate) gate.classList.add('hidden');
+    }
+
     async function checkAdminAuth() {
       try {
         // Supabase Auth هو مصدر المصادقة الوحيد للوحة الإدارة.
@@ -1680,6 +1834,7 @@
         if (sessionError) throw sessionError;
 
         if (!session?.user) {
+          clearAllAuthStorage();
           window.location.replace('login.html');
           return false;
         }
@@ -1693,29 +1848,49 @@
         if (profileError) {
           console.error('Admin profile check failed:', profileError);
           const detail = profileError.message || profileError.code || 'خطأ غير معروف';
+          revealAdminPage();
           if (typeof showToast === 'function') showToast(`تعذر التحقق من صلاحية الحساب: ${detail}`, 'error');
           return false;
         }
 
-        if (profile?.role !== 'admin' || profile?.is_active === false) {
+        if (profile?.is_active === false) {
           window.__SCHOOL_ADMIN_AUTH_OK__ = false;
+          clearAllAuthStorage();
+          await supabaseClient.auth.signOut();
+          window.location.replace('login.html');
+          return false;
+        }
+
+        if (profile?.role === 'teacher') {
+          window.__SCHOOL_ADMIN_AUTH_OK__ = false;
+          window.location.replace('index.html');
+          return false;
+        }
+
+        if (profile?.role !== 'admin') {
+          window.__SCHOOL_ADMIN_AUTH_OK__ = false;
+          clearAllAuthStorage();
           await supabaseClient.auth.signOut();
           window.location.replace('login.html');
           return false;
         }
 
         window.__SCHOOL_ADMIN_AUTH_OK__ = true;
+        revealAdminPage();
         return true;
       } catch (e) {
         console.error('Admin session check:', e);
+        revealAdminPage();
         if (typeof showToast === 'function') showToast(`تعذر التحقق من جلسة الإدارة: ${e.message || e}`, 'error');
         return false;
       }
     }
 
     async function logoutAdmin() {
+      window.__SCHOOL_ADMIN_AUTH_OK__ = false;
       try { await supabaseClient.auth.signOut(); } catch (e) {}
-      window.location.href = 'login.html';
+      clearAllAuthStorage();
+      window.location.replace('login.html');
     }
 
 
@@ -1744,16 +1919,16 @@
         tbody.innerHTML=adminAccountsCache.map(row=>{
           const self=row.id===currentUserId, active=row.is_active!==false;
           return `<tr class="border-b border-brand-beige/50 hover:bg-brand-cream/20">
-            <td class="px-3 py-3"><div class="font-black text-xs text-brand-dark">${escapeHtml(stripHonorifics(row.name||'')||'مدير')}</div>${self?'<span class="text-[10px] text-brand-brown font-bold">الحساب الحالي</span>':''}</td>
-            <td class="px-3 py-3 text-xs text-slate-600" dir="ltr">${escapeHtml(row.username||'—')}</td>
-            <td class="px-3 py-3 text-xs text-slate-600" dir="ltr">${escapeHtml(row.email||'—')}</td>
-            <td class="px-3 py-3"><span class="inline-flex px-2.5 py-1 rounded-full text-[10px] font-black ${active?'bg-emerald-50 text-emerald-700':'bg-slate-100 text-slate-500'}">${active?'نشط':'معطل'}</span></td>
-            <td class="px-3 py-3 text-[11px] text-slate-500">${row.created_at?new Date(row.created_at).toLocaleDateString('ar-SA'):'—'}</td>
-            <td class="px-3 py-3"><div class="flex items-center justify-center gap-1.5">
-              <button onclick="openEditAdminModal('${row.id}')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-[10px] font-bold" title="تعديل"><i class="fa-solid fa-pen"></i></button>
-              <button onclick="changeOtherAdminPassword('${row.id}')" class="px-2.5 py-1.5 rounded-lg bg-brand-cream text-brand-brown text-[10px] font-bold" title="تغيير كلمة المرور"><i class="fa-solid fa-key"></i></button>
-              <button onclick="toggleAdminAccount('${row.id}',${active})" ${self?'disabled':''} class="px-2.5 py-1.5 rounded-lg ${active?'bg-amber-50 text-amber-700':'bg-emerald-50 text-emerald-700'} text-[10px] font-bold disabled:opacity-40"><i class="fa-solid ${active?'fa-user-slash':'fa-user-check'}"></i></button>
-              <button onclick="deleteAdminAccount('${row.id}')" ${self?'disabled':''} class="px-2.5 py-1.5 rounded-lg bg-red-50 text-red-700 text-[10px] font-bold disabled:opacity-40"><i class="fa-solid fa-trash"></i></button>
+            <td data-label="المدير" class="px-3 py-3"><div class="font-black text-xs text-brand-dark">${escapeHtml(stripHonorifics(row.name||'')||'مدير')}</div>${self?'<span class="text-[10px] text-brand-brown font-bold">الحساب الحالي</span>':''}</td>
+            <td data-label="اسم المستخدم" class="px-3 py-3 text-xs text-slate-600" dir="ltr">${escapeHtml(row.username||'—')}</td>
+            <td data-label="البريد الإلكتروني" class="px-3 py-3 text-xs text-slate-600" dir="ltr">${escapeHtml(row.email||'—')}</td>
+            <td data-label="الحالة" class="px-3 py-3"><span class="inline-flex px-2.5 py-1 rounded-full text-[10px] font-black ${active?'bg-emerald-50 text-emerald-700':'bg-slate-100 text-slate-500'}">${active?'نشط':'معطل'}</span></td>
+            <td data-label="تاريخ الإنشاء" class="px-3 py-3 text-[11px] text-slate-500">${row.created_at?new Date(row.created_at).toLocaleDateString('ar-SA'):'—'}</td>
+            <td data-label="الإجراءات" class="px-3 py-3"><div class="flex flex-wrap items-center justify-center gap-1.5">
+              <button onclick="openEditAdminModal('${row.id}')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-[10px] font-bold" title="تعديل" aria-label="تعديل"><i class="fa-solid fa-pen"></i></button>
+              <button onclick="changeOtherAdminPassword('${row.id}')" class="px-2.5 py-1.5 rounded-lg bg-brand-cream text-brand-brown text-[10px] font-bold" title="تغيير كلمة المرور" aria-label="تغيير كلمة المرور"><i class="fa-solid fa-key"></i></button>
+              <button onclick="toggleAdminAccount('${row.id}',${active})" ${self?'disabled':''} class="px-2.5 py-1.5 rounded-lg ${active?'bg-amber-50 text-amber-700':'bg-emerald-50 text-emerald-700'} text-[10px] font-bold disabled:opacity-40" title="${active?'تعطيل':'تفعيل'}" aria-label="${active?'تعطيل':'تفعيل'}"><i class="fa-solid ${active?'fa-user-slash':'fa-user-check'}"></i></button>
+              <button onclick="deleteAdminAccount('${row.id}')" ${self?'disabled':''} class="px-2.5 py-1.5 rounded-lg bg-red-50 text-red-700 text-[10px] font-bold disabled:opacity-40" title="حذف" aria-label="حذف"><i class="fa-solid fa-trash"></i></button>
             </div></td>
           </tr>`;
         }).join('');
@@ -2128,25 +2303,25 @@
 
         return `
           <tr class="hover:bg-brand-cream/60 transition">
-            <td class="p-4 font-mono font-bold text-slate-500 text-xs whitespace-nowrap">
+            <td data-label="الكود" class="p-4 font-mono font-bold text-slate-500 text-xs whitespace-nowrap">
               ${displayCode}
             </td>
-            <td class="p-4">
+            <td data-label="عنوان المبادرة" class="p-4">
               <div class="font-black text-brand-dark text-xs leading-snug">${safeTitle}</div>
               <div class="text-[10px] text-slate-500 mt-1 line-clamp-1">${escapeHtml(item.goal || item.problem || '')}</div>
             </td>
-            <td class="p-4 whitespace-nowrap">
+            <td data-label="المعلمة / المسار" class="p-4 whitespace-nowrap">
               <div class="font-bold text-brand-dark text-xs flex items-center gap-1">
                 <i class="fa-solid fa-chalkboard-user text-brand-brown text-[11px]"></i>
                 <span>${safeTeacher}</span>
               </div>
               <div class="text-[10px] text-slate-500 font-mono mt-0.5">${safeUsername} • ${safeCategory}</div>
             </td>
-            <td class="p-4 whitespace-nowrap">
+            <td data-label="المستفيدات" class="p-4 whitespace-nowrap">
               <div class="text-slate-700 font-bold text-xs">${safeBeneficiaries} مستفيدة</div>
               <div class="text-[10px] text-slate-400 font-mono mt-0.5">${safeStartDate}</div>
             </td>
-            <td class="p-4 whitespace-nowrap">
+            <td data-label="نسبة الإنجاز" class="p-4 whitespace-nowrap">
               <div class="flex items-center gap-2">
                 <div class="w-20 h-2 bg-slate-100 rounded-full overflow-hidden border border-brand-beige">
                   <div class="h-full bg-brand-midgreen rounded-full" style="width: ${safeProgress}%"></div>
@@ -2154,20 +2329,20 @@
                 <span class="font-bold text-brand-brown text-xs font-mono">${safeProgress}%</span>
               </div>
             </td>
-            <td class="p-4 whitespace-nowrap">${statusBadge}</td>
-            <td class="p-4 text-center whitespace-nowrap no-print">
-              <div class="flex items-center justify-center gap-1.5">
+            <td data-label="الحالة" class="p-4 whitespace-nowrap">${statusBadge}</td>
+            <td data-label="الإجراء الإداري" class="p-4 text-center whitespace-nowrap no-print">
+              <div class="flex flex-wrap items-center justify-center gap-1.5">
                 <button onclick="openReviewModal('${safeId}')" class="px-3 py-1.5 bg-brand-brown hover:bg-[#a17045] text-white font-bold text-xs rounded-xl shadow-sm transition flex items-center gap-1" title="مراجعة واعتماد المبادرة">
                   <i class="fa-solid fa-magnifying-glass"></i>
                   <span>مراجعة</span>
                 </button>
-                <a href="${getInitiativePrintUrl(item)}" target="_blank" class="px-2.5 py-1.5 bg-white hover:bg-brand-cream text-slate-700 font-bold text-xs rounded-xl transition border border-brand-beige" title="معاينة الملف الرسمي للطباعة">
+                <a href="${getInitiativePrintUrl(item)}" target="_blank" class="px-2.5 py-1.5 bg-white hover:bg-brand-cream text-slate-700 font-bold text-xs rounded-xl transition border border-brand-beige" title="معاينة الملف الرسمي للطباعة" aria-label="معاينة الملف الرسمي للطباعة">
                   <i class="fa-solid fa-print"></i>
                 </a>
-                <button onclick="resetInitiativeAdmin('${safeId}')" class="px-2.5 py-1.5 bg-amber-50 hover:bg-amber-100 text-amber-700 font-bold text-xs rounded-xl transition border border-amber-200" title="تصفير المبادرة">
+                <button onclick="resetInitiativeAdmin('${safeId}')" class="px-2.5 py-1.5 bg-amber-50 hover:bg-amber-100 text-amber-700 font-bold text-xs rounded-xl transition border border-amber-200" title="تصفير المبادرة" aria-label="تصفير المبادرة">
                   <i class="fa-solid fa-rotate-left"></i>
                 </button>
-                <button onclick="deleteInitiativeAdmin('${safeId}')" class="px-2.5 py-1.5 bg-brand-maroon/10 hover:bg-brand-maroon hover:text-white text-brand-maroon font-bold text-xs rounded-xl transition border border-brand-maroon/30" title="حذف المبادرة نهائيًا">
+                <button onclick="deleteInitiativeAdmin('${safeId}')" class="px-2.5 py-1.5 bg-brand-maroon/10 hover:bg-brand-maroon hover:text-white text-brand-maroon font-bold text-xs rounded-xl transition border border-brand-maroon/30" title="حذف المبادرة نهائيًا" aria-label="حذف المبادرة نهائيًا">
                   <i class="fa-solid fa-trash"></i>
                 </button>
               </div>
@@ -2754,12 +2929,12 @@
         if (t === tab) {
           if (sec) sec.classList.remove('hidden');
           if (btn) {
-            btn.className = 'admin-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-black transition flex items-center gap-2 whitespace-nowrap bg-brand-dark text-white shadow-sm';
+            btn.className = 'admin-tab-btn px-2.5 sm:px-3.5 lg:px-4 py-2 rounded-xl text-[11px] sm:text-xs lg:text-sm font-black transition flex items-center justify-center lg:justify-start gap-1.5 sm:gap-2 text-center lg:text-right leading-tight lg:whitespace-nowrap bg-brand-dark text-white shadow-sm';
           }
         } else {
           if (sec) sec.classList.add('hidden');
           if (btn) {
-            btn.className = 'admin-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 whitespace-nowrap text-slate-600 hover:text-brand-dark hover:bg-brand-beige/30';
+            btn.className = 'admin-tab-btn px-2.5 sm:px-3.5 lg:px-4 py-2 rounded-xl text-[11px] sm:text-xs lg:text-sm font-bold transition flex items-center justify-center lg:justify-start gap-1.5 sm:gap-2 text-center lg:text-right leading-tight lg:whitespace-nowrap text-slate-600 hover:text-brand-dark bg-brand-cream/70 lg:bg-transparent border border-brand-beige/60 lg:border-transparent hover:bg-brand-beige/30';
           }
         }
       });
@@ -2812,21 +2987,21 @@
 
       tbody.innerHTML = ideas.map(idea => `
         <tr class="hover:bg-brand-cream/60 transition">
-          <td class="p-4 font-mono font-bold text-slate-500 text-xs whitespace-nowrap">${escapeHtml(idea.recordCode || 'M—')}</td>
-          <td class="p-4">
+          <td data-label="الكود" class="p-4 font-mono font-bold text-slate-500 text-xs whitespace-nowrap">${escapeHtml(idea.recordCode || 'M—')}</td>
+          <td data-label="عنوان الفكرة" class="p-4">
             <div class="font-black text-brand-dark text-xs leading-snug">${escapeHtml(idea.title)}</div>
           </td>
-          <td class="p-4 whitespace-nowrap">
+          <td data-label="مجال المبادرة" class="p-4 whitespace-nowrap">
             <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-brand-cream text-brand-dark border border-brand-beige">
               ${escapeHtml(idea.category || 'عام')}
             </span>
           </td>
-          <td class="p-4 text-xs text-slate-600 max-w-sm line-clamp-2">
+          <td data-label="وصف الاحتياج" class="p-4 text-xs text-slate-600 max-w-sm line-clamp-2">
             ${escapeHtml(idea.description || idea.problem || '')}
           </td>
-          <td class="p-4 text-xs text-slate-400 font-mono whitespace-nowrap">${escapeHtml(idea.createdAt || '-')}</td>
-          <td class="p-4 text-center whitespace-nowrap no-print">
-            <button onclick="deleteIdeaAdmin('${escapeHtml(idea.id)}')" class="px-2.5 py-1.5 bg-brand-maroon/15 hover:bg-brand-maroon hover:text-white text-brand-maroon font-bold text-xs rounded-xl transition" title="حذف الفكرة من البنك">
+          <td data-label="تاريخ الطرح" class="p-4 text-xs text-slate-400 font-mono whitespace-nowrap">${escapeHtml(idea.createdAt || '-')}</td>
+          <td data-label="إجراء" class="p-4 text-center whitespace-nowrap no-print">
+            <button onclick="deleteIdeaAdmin('${escapeHtml(idea.id)}')" class="px-2.5 py-1.5 bg-brand-maroon/15 hover:bg-brand-maroon hover:text-white text-brand-maroon font-bold text-xs rounded-xl transition" title="حذف الفكرة من البنك" aria-label="حذف الفكرة من البنك">
               <i class="fa-solid fa-trash-can"></i>
             </button>
           </td>
@@ -3074,24 +3249,24 @@
 
         return `
           <tr id="teacher-row-${safeId}" class="hover:bg-brand-cream/60 transition">
-            <td class="p-4 font-mono font-bold text-slate-500 whitespace-nowrap">${displayCode}</td>
-            <td class="p-4">
+            <td data-label="كود الحساب" class="p-4 font-mono font-bold text-slate-500 whitespace-nowrap">${displayCode}</td>
+            <td data-label="الاسم الكامل" class="p-4">
               <div class="font-black text-brand-dark text-xs flex items-center gap-1.5">
                 <i class="fa-solid fa-chalkboard-user text-brand-brown"></i>
                 <span>${safeName}</span>
               </div>
               <div class="text-[10px] text-slate-500 mt-0.5">${safeRole}</div>
             </td>
-            <td class="p-4 whitespace-nowrap">
+            <td data-label="اسم المستخدم" class="p-4 whitespace-nowrap">
               <div class="font-mono font-bold text-brand-brown text-xs">@${safeUname}</div>
               <div class="text-[10px] text-slate-400 font-mono">${escapeHtml(t.email || t.phone || '-')}</div>
             </td>
-            <td class="p-4 whitespace-nowrap">
+            <td data-label="الدور / التخصص" class="p-4 whitespace-nowrap">
               <span class="px-2.5 py-1 rounded-lg bg-brand-cream text-brand-dark border border-brand-beige text-xs font-semibold">
                 ${safeSpecialty}
               </span>
             </td>
-            <td class="p-4 whitespace-nowrap">
+            <td data-label="حالة كلمة السر" class="p-4 whitespace-nowrap">
               ${isSecured ? `
                 <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold bg-brand-midgreen/15 text-brand-midgreen border border-brand-midgreen/30">
                   <i class="fa-solid fa-shield-halved text-[9px]"></i>
@@ -3104,13 +3279,13 @@
                 </span>
               `}
             </td>
-            <td class="p-4 text-center whitespace-nowrap">
+            <td data-label="المبادرات" class="p-4 text-center whitespace-nowrap">
               <span class="px-2.5 py-1 rounded-full text-xs font-bold font-mono ${initsCount > 0 ? 'bg-brand-brown/15 text-brand-brown border border-brand-brown/30' : 'bg-slate-100 text-slate-500'}">
                 ${initsCount}
               </span>
             </td>
-            <td class="p-4 text-center whitespace-nowrap no-print">
-              <div class="flex items-center justify-center gap-1.5">
+            <td data-label="إجراءات التحكم" class="p-4 text-center whitespace-nowrap no-print">
+              <div class="flex flex-wrap items-center justify-center gap-1.5">
                 <button onclick="openEditTeacherModal('${safeId}')" class="px-2.5 py-1.5 bg-brand-dark/10 hover:bg-brand-dark hover:text-white text-brand-dark font-bold text-xs rounded-xl transition" title="تعديل بيانات الحساب">
                   <i class="fa-solid fa-pen-to-square"></i>
                   <span>تعديل</span>
@@ -3119,7 +3294,7 @@
                   <i class="fa-solid fa-key"></i>
                   <span>كلمة السر</span>
                 </button>
-                <button onclick="deleteTeacher('${safeId}')" class="px-2.5 py-1.5 bg-brand-maroon/15 hover:bg-brand-maroon hover:text-white text-brand-maroon font-bold text-xs rounded-xl transition" title="حذف حساب المنسوبة">
+                <button onclick="deleteTeacher('${safeId}')" class="px-2.5 py-1.5 bg-brand-maroon/15 hover:bg-brand-maroon hover:text-white text-brand-maroon font-bold text-xs rounded-xl transition" title="حذف حساب المنسوبة" aria-label="حذف حساب المنسوبة">
                   <i class="fa-solid fa-trash-can"></i>
                 </button>
               </div>
@@ -3637,21 +3812,21 @@
 
         return `
           <tr class="hover:bg-brand-cream/60 transition">
-            <td class="p-4 font-mono font-bold text-slate-500 whitespace-nowrap">${safeId}</td>
-            <td class="p-4 whitespace-nowrap">
+            <td data-label="كود الطلب" class="p-4 font-mono font-bold text-slate-500 whitespace-nowrap">${safeId}</td>
+            <td data-label="المعلمة" class="p-4 whitespace-nowrap">
               <div class="font-black text-brand-dark text-xs">${safeQuery}</div>
             </td>
-            <td class="p-4 whitespace-nowrap">
+            <td data-label="التخصص" class="p-4 whitespace-nowrap">
               <span class="px-2 py-0.5 rounded bg-brand-cream text-brand-dark border border-brand-beige text-xs">${safeSpecialty}</span>
             </td>
-            <td class="p-4 whitespace-nowrap">
+            <td data-label="كلمة السر المطلوبة" class="p-4 whitespace-nowrap">
               <span class="font-mono font-black text-brand-brown bg-brand-brown/10 px-2 py-1 rounded border border-brand-brown/30 text-xs">${safePass}</span>
             </td>
-            <td class="p-4 text-xs text-slate-600 max-w-xs truncate">${safeNotes}</td>
-            <td class="p-4 text-xs text-slate-400 font-mono whitespace-nowrap">${safeDate}</td>
-            <td class="p-4 whitespace-nowrap">${statusBadge}</td>
-            <td class="p-4 text-center whitespace-nowrap no-print">
-              <div class="flex items-center justify-center gap-1.5">
+            <td data-label="ملاحظات الطلب" class="p-4 text-xs text-slate-600 max-w-xs truncate">${safeNotes}</td>
+            <td data-label="تاريخ الطلب" class="p-4 text-xs text-slate-400 font-mono whitespace-nowrap">${safeDate}</td>
+            <td data-label="الحالة" class="p-4 whitespace-nowrap">${statusBadge}</td>
+            <td data-label="إجراء الإدارة" class="p-4 text-center whitespace-nowrap no-print">
+              <div class="flex flex-wrap items-center justify-center gap-1.5">
                 ${isPending ? `
                   <button onclick="approveResetRequest('${safeId}')" class="px-3 py-1.5 bg-brand-midgreen hover:bg-[#366c63] text-white font-bold text-xs rounded-xl shadow-sm transition flex items-center gap-1" title="اعتماد وتشفير كلمة السر الجديدة">
                     <i class="fa-solid fa-check"></i>

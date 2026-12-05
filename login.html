@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>تسجيل الدخول | حاضنة المبادرات النوعية بالثانوية الرابعة</title>
   
   <!-- خط القاهرة الرسمي المعتمد -->
@@ -42,8 +42,36 @@
   </script>
 
   <style>
+    :root {
+      --target-size: 24px;
+    }
+    @media (pointer: coarse) {
+      :root {
+        --target-size: 44px;
+      }
+      :where(button, select, input:not([type="checkbox"], [type="radio"]), [role="button"], nav a) {
+        min-block-size: var(--target-size);
+      }
+      :where(input:not([type="checkbox"], [type="radio"]), select, textarea) {
+        font-size: 16px !important;
+      }
+    }
     body {
       font-family: 'Cairo', sans-serif;
+      overflow-wrap: break-word;
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    img, video {
+      max-inline-size: 100%;
+      block-size: auto;
+    }
+    h1, h2, h3 {
+      text-wrap: balance;
+    }
+    p, li {
+      text-wrap: pretty;
     }
     .custom-scrollbar::-webkit-scrollbar {
       width: 6px;
@@ -66,7 +94,7 @@
     }
   </style>
 </head>
-<body class="bg-brand-cream text-slate-800 antialiased min-h-screen flex flex-col items-center p-4 selection:bg-brand-brown selection:text-white custom-scrollbar">
+<body class="bg-brand-cream text-slate-800 antialiased min-h-dvh flex flex-col items-center p-3 sm:p-4 selection:bg-brand-brown selection:text-white custom-scrollbar">
 
   <!-- بطاقة المصادقة الرئيسية -->
   <div class="max-w-md w-full bg-white rounded-3xl shadow-xl border border-brand-beige overflow-hidden my-auto">
@@ -239,7 +267,7 @@
 
   <!-- نافذة طلب استعادة وتغيير كلمة السر -->
   <div id="forgotPassModal" class="fixed inset-0 bg-brand-dark/75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-brand-beige space-y-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-5 sm:p-7 shadow-2xl border border-brand-beige space-y-4 max-h-[90dvh] overflow-y-auto custom-scrollbar">
       <div class="flex justify-between items-center border-b border-brand-beige/60 pb-3">
         <div class="flex items-center gap-2.5">
           <div class="w-9 h-9 rounded-xl bg-brand-brown/15 text-brand-brown flex items-center justify-center text-base border border-brand-brown/30">
@@ -786,6 +814,17 @@
         };
 
         if (profile.role === 'admin') {
+          try {
+            sessionStorage.removeItem(SchoolDB.KEYS.USER_SESSION);
+            localStorage.removeItem(SchoolDB.KEYS.USER_SESSION);
+            sessionStorage.removeItem(SchoolDB.KEYS.CURRENT_USER);
+            localStorage.removeItem(SchoolDB.KEYS.CURRENT_USER);
+            sessionStorage.removeItem('moe_school4_session');
+            localStorage.removeItem('moe_school4_session');
+            sessionStorage.removeItem('moe_school4_current_user');
+            localStorage.removeItem('moe_school4_current_user');
+          } catch (e) {}
+
           const adminSession = await CryptoSecurity.createSession(user);
           sessionStorage.setItem(SchoolDB.KEYS.ADMIN_SESSION, JSON.stringify(adminSession));
           localStorage.setItem(SchoolDB.KEYS.ADMIN_SESSION, JSON.stringify(adminSession));
@@ -806,6 +845,13 @@
         }
 
         // حساب المنسوبة: نحافظ على الجلسة المحلية المطلوبة لبقية الواجهة.
+        try {
+          sessionStorage.removeItem(SchoolDB.KEYS.ADMIN_SESSION);
+          localStorage.removeItem(SchoolDB.KEYS.ADMIN_SESSION);
+          sessionStorage.removeItem(SchoolDB.KEYS.ADMIN_AUTH);
+          localStorage.removeItem(SchoolDB.KEYS.ADMIN_AUTH);
+        } catch (e) {}
+
         const session = await CryptoSecurity.createSession(user);
         localStorage.setItem(SchoolDB.KEYS.USER_SESSION, JSON.stringify(session));
         sessionStorage.setItem(SchoolDB.KEYS.USER_SESSION, JSON.stringify(session));
@@ -968,6 +1014,12 @@
 
         // 4) جلسة توافقية للصفحات الحالية + تسليم جلسة Supabase صراحةً إلى index.html.
         // هذا مهم خصوصًا للحساب الجديد حتى لا تصل المعلمة إلى الصفحة قبل تثبيت جلسة Auth.
+        try {
+          sessionStorage.removeItem(SchoolDB.KEYS.ADMIN_SESSION);
+          localStorage.removeItem(SchoolDB.KEYS.ADMIN_SESSION);
+          sessionStorage.removeItem(SchoolDB.KEYS.ADMIN_AUTH);
+          localStorage.removeItem(SchoolDB.KEYS.ADMIN_AUTH);
+        } catch (e) {}
         const session = await CryptoSecurity.createSession(user);
         localStorage.setItem(SchoolDB.KEYS.USER_SESSION, JSON.stringify(session));
         sessionStorage.setItem(SchoolDB.KEYS.USER_SESSION, JSON.stringify(session));
@@ -1112,25 +1164,7 @@
   </script>
 
   <!-- التذييل الموحد للمنصة -->
-  <footer class="w-full bg-brand-dark text-white border-t border-white/10 mt-8 py-6 no-print shrink-0">
-    <div class="max-w-7xl mx-auto px-4 text-center space-y-2">
-      <div class="flex flex-wrap items-center justify-center gap-2 text-xs font-bold text-brand-beige">
-        <span>الثانوية الرابعة بالجبيل</span>
-        <span>•</span>
-        <span>حاضنة المبادرات النوعية بالثانوية الرابعة</span>
-        <span>•</span>
-        <span>مديرة المدرسة: فريدة بنت سعود العتيبي</span>
-      </div>
-      <div class="pt-1 flex flex-wrap items-center justify-center gap-2 text-[10px] text-white/45">
-        <span>تم الإعداد والتصميم بواسطة: أوس للخدمات التقنية</span>
-        <span>•</span>
-        <a href="https://wa.me/970568368357" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-white/55 hover:text-white transition" title="التواصل عبر واتساب">
-          <i class="fa-brands fa-whatsapp text-[11px]"></i>
-          <span>واتساب</span>
-        </a>
-      </div>
-    </div>
-  </footer>
+  <footer class="w-full bg-brand-dark text-white border-t border-white/10 mt-8 py-4 no-print shrink-0"></footer>
 
 </body>
 </html>

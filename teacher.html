@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>حاضنة المبادرات النوعية بالثانوية الرابعة</title>
   
   <!-- خط القاهرة الرسمي المعتمد -->
@@ -42,8 +42,42 @@
   </script>
 
   <style>
+    :root {
+      --target-size: 24px;
+    }
+    @media (pointer: coarse) {
+      :root {
+        --target-size: 44px;
+      }
+      :where(button, select, input:not([type="checkbox"], [type="radio"], [type="range"]), [role="button"], nav a) {
+        min-block-size: var(--target-size);
+      }
+      :where(input:not([type="checkbox"], [type="radio"], [type="range"]), select, textarea) {
+        font-size: 16px !important;
+      }
+    }
     body {
       font-family: 'Cairo', sans-serif;
+      overflow-wrap: break-word;
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    img, video {
+      max-inline-size: 100%;
+      block-size: auto;
+    }
+    :where(a, code) {
+      overflow-wrap: anywhere;
+    }
+    h1, h2, h3 {
+      text-wrap: balance;
+    }
+    p, li {
+      text-wrap: pretty;
+    }
+    body.auth-pending > *:not(#authGateOverlay) {
+      visibility: hidden;
     }
     .glass-card {
       background: rgba(255, 255, 255, 0.95);
@@ -66,52 +100,62 @@
     }
   </style>
 </head>
-<body class="bg-brand-cream text-slate-800 antialiased min-h-screen flex flex-col custom-scrollbar">
+<body class="bg-brand-cream text-slate-800 antialiased min-h-dvh flex flex-col custom-scrollbar auth-pending">
 
-  <!-- شريط الإشعارات والتنبيهات السريعة (Toast) -->
-  <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 transform -translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
-    <div id="toastContent" class="px-5 py-3 rounded-xl shadow-xl font-bold text-sm flex items-center gap-3 border text-white">
-      <i id="toastIcon" class="fa-solid fa-circle-check text-base"></i>
-      <span id="toastMsg">تمت العملية بنجاح</span>
+  <div id="authGateOverlay" class="fixed inset-0 bg-brand-cream z-50 flex items-center justify-center p-4">
+    <div class="text-center space-y-3">
+      <div class="w-12 h-12 rounded-2xl bg-brand-dark text-brand-sand mx-auto flex items-center justify-center text-lg shadow-md">
+        <i class="fa-solid fa-spinner animate-spin"></i>
+      </div>
+      <p class="text-xs font-bold text-brand-dark">جاري التحقق من الحساب وتوجيهكِ...</p>
     </div>
   </div>
 
-  <!-- الشريط العلوي للمنصة (Navbar) -->
-  <header class="bg-brand-dark text-white sticky top-0 z-40 shadow-lg border-b-2 border-brand-brown">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-20">
+  <!-- شريط الإشعارات والتنبيهات السريعة (Toast) -->
+  <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] max-w-md transform -translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div id="toastContent" class="px-4 py-3 rounded-xl shadow-xl font-bold text-xs sm:text-sm flex items-center gap-3 border text-white">
+      <i id="toastIcon" class="fa-solid fa-circle-check text-base shrink-0"></i>
+      <span id="toastMsg" class="leading-snug">تمت العملية بنجاح</span>
+    </div>
+  </div>
+
+  <!-- الشريط العلوي والتبويبات داخل حاوية متجاوبة تمنع التداخل -->
+  <div class="sm:sticky sm:top-0 z-40">
+  <header class="bg-brand-dark text-white shadow-lg border-b-2 border-brand-brown">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 py-2.5 sm:py-3 min-h-[4.5rem]">
         
         <!-- هوية ورؤية الثانوية الرابعة -->
-        <div class="flex items-center gap-3">
-          <div class="h-14 p-1.5 bg-white rounded-xl border border-brand-beige/40 flex items-center justify-center shadow-md">
+        <div class="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
+          <div class="h-11 sm:h-14 p-1 sm:p-1.5 bg-white rounded-xl border border-brand-beige/40 flex items-center justify-center shadow-md shrink-0">
             <img src="logo.png" alt="شعار الثانوية الرابعة بالجبيل" class="h-full w-auto object-contain">
           </div>
-          <div>
-            <div class="flex items-center gap-2">
-              <span class="text-xs px-2.5 py-0.5 rounded bg-brand-brown/20 text-brand-sand font-bold border border-brand-brown/30">
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+              <span class="text-[10px] sm:text-xs px-2 sm:px-2.5 py-0.5 rounded bg-brand-brown/20 text-brand-sand font-bold border border-brand-brown/30 whitespace-nowrap">
                 الثانوية الرابعة بالجبيل
               </span>
               <span class="text-xs text-brand-beige font-semibold hidden sm:inline">وزارة التعليم</span>
             </div>
-            <h1 class="text-base sm:text-lg font-black text-white tracking-wide">حاضنة المبادرات النوعية بالثانوية الرابعة</h1>
+            <h1 class="text-sm sm:text-lg font-black text-white tracking-wide leading-snug">حاضنة المبادرات النوعية بالثانوية الرابعة</h1>
           </div>
         </div>
 
         <!-- ملف المنسوبة الحالي -->
-        <div class="flex items-center gap-2.5 sm:gap-3">
-          <div class="flex items-center gap-2.5 bg-white/10 border border-white/15 px-3 py-1.5 rounded-xl">
-            <div class="w-8 h-8 rounded-full bg-brand-brown text-white flex items-center justify-center font-bold text-xs shadow-sm">
-              <i class="fa-solid fa-user"></i>
+        <div class="flex items-center justify-between sm:justify-end gap-2 sm:gap-3 w-full sm:w-auto pt-1.5 sm:pt-0 border-t border-white/10 sm:border-t-0 shrink-0">
+          <div class="flex items-center gap-2 bg-white/10 border border-white/15 px-2.5 sm:px-3 py-1.5 rounded-xl min-w-0 flex-1 sm:flex-initial sm:max-w-xs">
+            <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-brand-brown text-white flex items-center justify-center font-bold text-xs shadow-sm shrink-0">
+              <i class="fa-solid fa-user" aria-hidden="true"></i>
             </div>
-            <div class="text-right">
-              <div id="navUserName" class="text-xs font-bold text-white leading-tight">جاري التحميل...</div>
-              <div id="navUserRole" class="text-[11px] text-brand-beige font-medium leading-tight">منسوبة بالثانوية الرابعة</div>
+            <div class="text-right min-w-0">
+              <div id="navUserName" class="text-xs font-bold text-white leading-tight truncate">جاري التحميل...</div>
+              <div id="navUserRole" class="text-[10px] sm:text-[11px] text-brand-beige font-medium leading-tight truncate">منسوبة بالثانوية الرابعة</div>
             </div>
           </div>
 
-          <button onclick="logoutTeacher()" class="px-3 py-2 bg-brand-maroon/20 hover:bg-brand-maroon text-rose-100 hover:text-white border border-brand-maroon/40 font-bold text-xs rounded-xl transition flex items-center gap-1.5" title="تسجيل الخروج">
-            <i class="fa-solid fa-arrow-right-from-bracket"></i>
-            <span class="hidden sm:inline">خروج</span>
+          <button onclick="logoutTeacher()" aria-label="تسجيل الخروج" class="px-3 py-2 bg-brand-maroon/20 hover:bg-brand-maroon text-rose-100 hover:text-white border border-brand-maroon/40 font-bold text-xs rounded-xl transition flex items-center gap-1.5 shrink-0" title="تسجيل الخروج">
+            <i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i>
+            <span>خروج</span>
           </button>
         </div>
 
@@ -120,56 +164,57 @@
   </header>
 
   <!-- التبويبات الرئيسية للتنقل السريع -->
-  <nav class="bg-white border-b border-brand-beige/80 sticky top-20 z-30 shadow-sm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center space-x-reverse space-x-2 sm:space-x-3 overflow-x-auto py-2.5 custom-scrollbar">
+  <nav class="bg-white border-b border-brand-beige/80 shadow-sm" aria-label="التنقل الرئيسي">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:flex lg:flex-wrap lg:items-center gap-1.5 sm:gap-2 lg:gap-3 py-2.5">
         
-        <button onclick="switchTab('my-initiatives')" id="tabBtn-my-initiatives" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 whitespace-nowrap bg-brand-dark text-white shadow-sm">
-          <i class="fa-solid fa-rocket text-brand-sand"></i>
+        <button onclick="switchTab('my-initiatives')" id="tabBtn-my-initiatives" class="tab-btn px-2.5 sm:px-3.5 lg:px-4 py-2 rounded-xl text-[11px] sm:text-xs lg:text-sm font-bold transition flex items-center justify-center lg:justify-start gap-1.5 sm:gap-2 text-center lg:text-right leading-tight lg:whitespace-nowrap bg-brand-dark text-white shadow-sm">
+          <i class="fa-solid fa-rocket text-brand-sand shrink-0" aria-hidden="true"></i>
           <span>مبادراتي وسجل الإنجاز</span>
-          <span id="badgeMyCount" class="px-2 py-0.5 rounded-full text-[11px] bg-brand-brown text-white font-bold">0</span>
+          <span id="badgeMyCount" class="px-2 py-0.5 rounded-full text-[11px] bg-brand-brown text-white font-bold shrink-0">0</span>
         </button>
 
-        <button onclick="switchTab('new-initiative')" id="tabBtn-new-initiative" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 whitespace-nowrap text-slate-600 hover:text-brand-dark hover:bg-brand-beige/30">
-          <i class="fa-solid fa-plus-circle text-brand-brown"></i>
+        <button onclick="switchTab('new-initiative')" id="tabBtn-new-initiative" class="tab-btn px-2.5 sm:px-3.5 lg:px-4 py-2 rounded-xl text-[11px] sm:text-xs lg:text-sm font-bold transition flex items-center justify-center lg:justify-start gap-1.5 sm:gap-2 text-center lg:text-right leading-tight lg:whitespace-nowrap text-slate-600 hover:text-brand-dark bg-brand-cream/70 lg:bg-transparent border border-brand-beige/60 lg:border-transparent hover:bg-brand-beige/30">
+          <i class="fa-solid fa-plus-circle text-brand-brown shrink-0" aria-hidden="true"></i>
           <span>+ أضيفي مبادرة جديدة</span>
         </button>
 
-        <button onclick="switchTab('needs-bank')" id="tabBtn-needs-bank" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 whitespace-nowrap text-slate-600 hover:text-brand-dark hover:bg-brand-beige/30">
-          <i class="fa-solid fa-lightbulb text-brand-brown"></i>
+        <button onclick="switchTab('needs-bank')" id="tabBtn-needs-bank" class="col-span-2 md:col-span-1 tab-btn px-2.5 sm:px-3.5 lg:px-4 py-2 rounded-xl text-[11px] sm:text-xs lg:text-sm font-bold transition flex items-center justify-center lg:justify-start gap-1.5 sm:gap-2 text-center lg:text-right leading-tight lg:whitespace-nowrap text-slate-600 hover:text-brand-dark bg-brand-cream/70 lg:bg-transparent border border-brand-beige/60 lg:border-transparent hover:bg-brand-beige/30">
+          <i class="fa-solid fa-lightbulb text-brand-brown shrink-0" aria-hidden="true"></i>
           <span>بنك الاحتياجات والأفكار</span>
-          <span id="badgeIdeasCount" class="px-2 py-0.5 rounded-full text-[11px] bg-brand-maroon text-white font-bold min-w-[22px] text-center">0</span>
+          <span id="badgeIdeasCount" class="px-2 py-0.5 rounded-full text-[11px] bg-brand-maroon text-white font-bold min-w-[22px] text-center shrink-0">0</span>
         </button>
 
       </div>
     </div>
   </nav>
+  </div>
 
   <!-- محتوى الصفحة الرئيسي -->
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 w-full space-y-8">
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-8 flex-1 w-full space-y-6 sm:space-y-8">
     
     <!-- 1. قسم مبادراتي وسجل الإنجاز -->
     <section id="section-my-initiatives" class="space-y-6">
       
       <!-- لوحة الترحيب والإحصاءات السريعة للمعلمة -->
-      <div class="bg-gradient-to-l from-brand-dark via-[#1e4e47] to-[#163a35] text-white p-6 sm:p-8 rounded-3xl shadow-lg relative overflow-hidden border border-brand-dark/20">
+      <div class="bg-gradient-to-l from-brand-dark via-[#1e4e47] to-[#163a35] text-white p-5 sm:p-8 rounded-2xl sm:rounded-3xl shadow-lg relative overflow-hidden border border-brand-dark/20">
         <div class="absolute -left-12 -top-12 w-48 h-48 bg-brand-brown/20 rounded-full blur-3xl pointer-events-none"></div>
         <div class="absolute -right-12 -bottom-12 w-48 h-48 bg-brand-beige/15 rounded-full blur-3xl pointer-events-none"></div>
 
-        <div class="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+        <div class="relative z-10 flex flex-col md:flex-row justify-between items-stretch md:items-center gap-4">
           <div>
             <div class="flex items-center gap-2 mb-1.5">
               <span class="w-2.5 h-2.5 rounded-full bg-brand-midgreen animate-ping"></span>
               <span class="text-xs font-bold text-brand-sand">بوابة المبادرات النوعية للمعلمات</span>
             </div>
-            <h2 class="text-2xl sm:text-3xl font-black text-white">مرحباً بكِ <span id="welcomeUserName" class="text-brand-sand">معلمتنا الفاضلة</span> 🌸</h2>
+            <h2 class="text-xl sm:text-3xl font-black text-white">مرحباً بكِ <span id="welcomeUserName" class="text-brand-sand">معلمتنا الفاضلة</span> 🌸</h2>
             <p class="text-xs sm:text-sm text-brand-beige/90 mt-1 max-w-2xl leading-relaxed">
               أهلاً بكِ في منصتكِ المدرسية لتوثيق وإدارة مبادراتكِ النوعية بالثانوية الرابعة بالجبيل. سجّلي أفكاركِ، وتابعي خطوات اعتمادها، وقيسي أثرها الميداني بكل يسر وموثوقية.
             </p>
           </div>
 
-          <div>
-            <button onclick="switchTab('new-initiative')" class="px-5 py-3 bg-brand-brown hover:bg-[#a17045] text-white font-black text-xs sm:text-sm rounded-xl shadow-lg shadow-brand-brown/30 transition flex items-center gap-2">
+          <div class="shrink-0">
+            <button onclick="switchTab('new-initiative')" class="w-full md:w-auto justify-center px-5 py-3 bg-brand-brown hover:bg-[#a17045] text-white font-black text-xs sm:text-sm rounded-xl shadow-lg shadow-brand-brown/30 transition flex items-center gap-2">
               <i class="fa-solid fa-plus-circle text-base"></i>
               <span>أضيفي مبادرتكِ الآن</span>
             </button>
@@ -177,22 +222,22 @@
         </div>
 
         <!-- لوحة العدادات المباشرة -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-5 border-t border-white/10">
-          <div class="bg-white/10 backdrop-blur-sm p-3.5 rounded-2xl border border-white/15">
-            <div class="text-xs text-brand-beige font-semibold">إجمالي المبادرات</div>
-            <div id="statTotal" class="text-2xl font-black text-white mt-1">0</div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 mt-5 sm:mt-6 pt-4 sm:pt-5 border-t border-white/10">
+          <div class="bg-white/10 backdrop-blur-sm p-3 sm:p-3.5 rounded-2xl border border-white/15">
+            <div class="text-[11px] sm:text-xs text-brand-beige font-semibold">إجمالي المبادرات</div>
+            <div id="statTotal" class="text-xl sm:text-2xl font-black text-white mt-1">0</div>
           </div>
-          <div class="bg-white/10 backdrop-blur-sm p-3.5 rounded-2xl border border-brand-sand/30">
-            <div class="text-xs text-brand-sand font-semibold">قيد التخطيط والمراجعة</div>
-            <div id="statReview" class="text-2xl font-black text-brand-sand mt-1">0</div>
+          <div class="bg-white/10 backdrop-blur-sm p-3 sm:p-3.5 rounded-2xl border border-brand-sand/30">
+            <div class="text-[11px] sm:text-xs text-brand-sand font-semibold">قيد التخطيط والمراجعة</div>
+            <div id="statReview" class="text-xl sm:text-2xl font-black text-brand-sand mt-1">0</div>
           </div>
-          <div class="bg-white/10 backdrop-blur-sm p-3.5 rounded-2xl border border-white/15">
-            <div class="text-xs text-emerald-200 font-semibold">قيد التنفيذ</div>
-            <div id="statProgress" class="text-2xl font-black text-emerald-300 mt-1">0</div>
+          <div class="bg-white/10 backdrop-blur-sm p-3 sm:p-3.5 rounded-2xl border border-white/15">
+            <div class="text-[11px] sm:text-xs text-emerald-200 font-semibold">قيد التنفيذ</div>
+            <div id="statProgress" class="text-xl sm:text-2xl font-black text-emerald-300 mt-1">0</div>
           </div>
-          <div class="bg-white/10 backdrop-blur-sm p-3.5 rounded-2xl border border-brand-midgreen/30">
-            <div class="text-xs text-emerald-100 font-semibold">مكتملة وموثقة</div>
-            <div id="statCompleted" class="text-2xl font-black text-emerald-200 mt-1">0</div>
+          <div class="bg-white/10 backdrop-blur-sm p-3 sm:p-3.5 rounded-2xl border border-brand-midgreen/30">
+            <div class="text-[11px] sm:text-xs text-emerald-100 font-semibold">مكتملة وموثقة</div>
+            <div id="statCompleted" class="text-xl sm:text-2xl font-black text-emerald-200 mt-1">0</div>
           </div>
         </div>
       </div>
@@ -200,16 +245,16 @@
       <!-- محدد نطاق العرض وفلاتر الحالة -->
       <div class="space-y-3">
         <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 bg-white p-3 rounded-2xl border border-brand-beige/80 shadow-sm">
-          <div class="flex items-center gap-2 p-1 bg-brand-cream rounded-xl text-xs font-bold w-full sm:w-auto border border-brand-beige/60">
-            <button onclick="setTeacherViewScope('my')" id="scopeBtn-my" class="flex-1 sm:flex-none px-4 py-2 rounded-lg bg-brand-dark text-white shadow-sm flex items-center justify-center gap-2 transition">
-              <i class="fa-solid fa-user-check text-brand-sand"></i>
-              <span>مبادراتي فقط</span>
-              <span id="scopeBadgeMy" class="px-2 py-0.5 rounded-full text-[11px] bg-brand-brown text-white">0</span>
+          <div class="grid grid-cols-2 sm:flex items-center gap-1.5 sm:gap-2 p-1 bg-brand-cream rounded-xl text-[11px] sm:text-xs font-bold w-full sm:w-auto border border-brand-beige/60">
+            <button onclick="setTeacherViewScope('my')" id="scopeBtn-my" class="px-2.5 sm:px-4 py-2 rounded-lg bg-brand-dark text-white shadow-sm flex items-center justify-center gap-1.5 sm:gap-2 transition">
+              <i class="fa-solid fa-user-check text-brand-sand shrink-0"></i>
+              <span class="truncate">مبادراتي فقط</span>
+              <span id="scopeBadgeMy" class="px-1.5 sm:px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] bg-brand-brown text-white shrink-0">0</span>
             </button>
-            <button onclick="setTeacherViewScope('all')" id="scopeBtn-all" class="flex-1 sm:flex-none px-4 py-2 rounded-lg text-slate-600 hover:text-brand-dark flex items-center justify-center gap-2 transition">
-              <i class="fa-solid fa-school text-brand-brown"></i>
-              <span>مبادرات منسوبات المدرسة</span>
-              <span id="scopeBadgeAll" class="px-2 py-0.5 rounded-full text-[11px] bg-slate-200 text-slate-700">0</span>
+            <button onclick="setTeacherViewScope('all')" id="scopeBtn-all" class="px-2.5 sm:px-4 py-2 rounded-lg text-slate-600 hover:text-brand-dark flex items-center justify-center gap-1.5 sm:gap-2 transition">
+              <i class="fa-solid fa-school text-brand-brown shrink-0"></i>
+              <span class="truncate">مبادرات المدرسة</span>
+              <span id="scopeBadgeAll" class="px-1.5 sm:px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] bg-slate-200 text-slate-700 shrink-0">0</span>
             </button>
           </div>
 
@@ -255,10 +300,10 @@
     <!-- 2. قسم تقديم مبادرة جديدة -->
     <section id="section-new-initiative" class="hidden space-y-6">
       
-      <div class="glass-card p-6 sm:p-8 rounded-3xl border border-brand-beige/80 shadow-sm space-y-6">
+      <div class="glass-card p-4 sm:p-8 rounded-2xl sm:rounded-3xl border border-brand-beige/80 shadow-sm space-y-6">
         
         <div class="border-b border-brand-beige/60 pb-4">
-          <h2 class="text-2xl font-black text-brand-dark mt-2">تقديم مبادرة نوعية جديدة</h2>
+          <h2 class="text-xl sm:text-2xl font-black text-brand-dark mt-2">تقديم مبادرة نوعية جديدة</h2>
           <p class="text-xs sm:text-sm text-slate-600 mt-1">
             سجّلي بيانات مبادرتكِ لرفعها لإدارة الثانوية الرابعة بالجبيل للاعتماد وإدراجها ضمن لوحة المبادرات النوعية المدرسية.
           </p>
@@ -350,11 +395,11 @@
             </div>
           </div>
 
-          <div class="flex flex-wrap items-center justify-end gap-3 pt-4 border-t border-brand-beige/60">
-            <button type="button" onclick="saveAsDraft()" class="px-5 py-2.5 bg-white hover:bg-brand-beige/40 text-slate-700 border border-brand-beige font-bold text-xs rounded-xl transition">
+          <div class="flex flex-col-reverse sm:flex-row flex-wrap items-stretch sm:items-center justify-end gap-3 pt-4 border-t border-brand-beige/60">
+            <button type="button" onclick="saveAsDraft()" class="w-full sm:w-auto px-5 py-2.5 bg-white hover:bg-brand-beige/40 text-slate-700 border border-brand-beige font-bold text-xs rounded-xl transition">
               حفظ كمسودة
             </button>
-            <button type="submit" class="px-7 py-3 bg-brand-brown hover:bg-[#a17045] text-white font-bold text-xs sm:text-sm rounded-xl shadow-lg shadow-brand-brown/25 transition flex items-center gap-2">
+            <button type="submit" class="w-full sm:w-auto justify-center px-7 py-3 bg-brand-brown hover:bg-[#a17045] text-white font-bold text-xs sm:text-sm rounded-xl shadow-lg shadow-brand-brown/25 transition flex items-center gap-2">
               <i class="fa-solid fa-paper-plane"></i>
               <span>رفع المبادرة للاعتماد الإداري</span>
             </button>
@@ -368,14 +413,14 @@
 
     <!-- 3. قسم بنك الاحتياجات والأفكار المدرسية -->
     <section id="section-needs-bank" class="hidden space-y-6">
-      <div class="glass-card p-6 sm:p-8 rounded-3xl border border-brand-beige/80 shadow-sm">
+      <div class="glass-card p-4 sm:p-8 rounded-2xl sm:rounded-3xl border border-brand-beige/80 shadow-sm">
         <span class="text-xs px-2.5 py-1 rounded bg-brand-brown/15 text-brand-brown font-bold border border-brand-brown/30">
           فرص التطوير المدرسي
         </span>
-        <h2 class="text-2xl font-black text-brand-dark mt-2">بنك الاحتياجات والأفكار المقترحة 💡</h2>
+        <h2 class="text-xl sm:text-2xl font-black text-brand-dark mt-2">بنك الاحتياجات والأفكار المقترحة 💡</h2>
         <p class="text-xs sm:text-sm text-slate-600 mt-1">أفكار واحتياجات مقترحة ومطروحة من قِبل إدارة المدرسة، يمكن لمنسوبات الثانوية الرابعة تبنيها وقيادتها ميدانياً.</p>
 
-        <div id="needsBankContainer" class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
+        <div id="needsBankContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-6">
           <!-- يتم ملء الأفكار ديناميكياً من قاعدة البيانات المعتمدة من الإدارة -->
         </div>
       </div>
@@ -438,25 +483,7 @@
 
 
   <!-- التذييل الموحد للمنصة -->
-  <footer class="bg-brand-dark text-white border-t border-white/10 mt-16 py-6 no-print">
-    <div class="max-w-7xl mx-auto px-4 text-center space-y-2">
-      <div class="flex flex-wrap items-center justify-center gap-2 text-xs font-bold text-brand-beige">
-        <span>الثانوية الرابعة بالجبيل</span>
-        <span>•</span>
-        <span>حاضنة المبادرات النوعية بالثانوية الرابعة</span>
-        <span>•</span>
-        <span>مديرة المدرسة: فريدة بنت سعود العتيبي</span>
-      </div>
-      <div class="pt-1 flex flex-wrap items-center justify-center gap-2 text-[10px] text-white/45">
-        <span>تم الإعداد والتصميم بواسطة: أوس للخدمات التقنية</span>
-        <span>•</span>
-        <a href="https://wa.me/970568368357" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-white/55 hover:text-white transition" title="التواصل عبر واتساب">
-          <i class="fa-brands fa-whatsapp text-[11px]"></i>
-          <span>واتساب</span>
-        </a>
-      </div>
-    </div>
-  </footer>
+  <footer class="bg-brand-dark text-white border-t border-white/10 mt-16 py-4 no-print"></footer>
 
 
   <!-- المحرك البرمجي للمنصة (JavaScript) -->
@@ -732,6 +759,28 @@
       }
     }
 
+    function clearAllSessionStorageKeys() {
+      const keys = [
+        INDEX_STORAGE_KEYS.CURRENT_USER,
+        INDEX_STORAGE_KEYS.USER_SESSION,
+        'moe_school4_current_user',
+        'moe_school4_session',
+        'moe_school4_v3_admin_session',
+        'moe_school4_v3_admin_authenticated',
+        'moe_school4_v3_admin_auth'
+      ];
+      for (const k of keys) {
+        try { sessionStorage.removeItem(k); } catch (e) {}
+        try { localStorage.removeItem(k); } catch (e) {}
+      }
+    }
+
+    function revealTeacherPage() {
+      document.body.classList.remove('auth-pending');
+      const gate = document.getElementById('authGateOverlay');
+      if (gate) gate.classList.add('hidden');
+    }
+
     async function checkTeacherAuth() {
       // استعادة جلسة Supabase التي تم تسليمها من login.html قبل قراءة profile.
       await consumeStaticAuthHandoff();
@@ -746,6 +795,7 @@
 
       if (!supabaseClient) {
         console.error('Supabase client is unavailable.');
+        revealTeacherPage();
         showUnauthModal();
         return null;
       }
@@ -763,6 +813,29 @@
             .single();
 
           if (profileError) throw profileError;
+
+          if (profile?.is_active === false) {
+            clearAllSessionStorageKeys();
+            await supabaseClient.auth.signOut();
+            window.location.replace('login.html');
+            return null;
+          }
+
+          // منع تداخل الصفحات: حساب الإدارة يفتح لوحة الإدارة مباشرةً وليس بوابة المنسوبات.
+          if (profile?.role === 'admin') {
+            try {
+              sessionStorage.removeItem(INDEX_STORAGE_KEYS.CURRENT_USER);
+              localStorage.removeItem(INDEX_STORAGE_KEYS.CURRENT_USER);
+              sessionStorage.removeItem(INDEX_STORAGE_KEYS.USER_SESSION);
+              localStorage.removeItem(INDEX_STORAGE_KEYS.USER_SESSION);
+              sessionStorage.removeItem('moe_school4_current_user');
+              localStorage.removeItem('moe_school4_current_user');
+              sessionStorage.removeItem('moe_school4_session');
+              localStorage.removeItem('moe_school4_session');
+            } catch (e) {}
+            window.location.replace('admin.html');
+            return null;
+          }
 
           const profileData = (profile?.data && typeof profile.data === 'object')
             ? profile.data
@@ -792,6 +865,7 @@
             sessionStorage.setItem('moe_school4_current_user', JSON.stringify(user));
           } catch (e) {}
 
+          revealTeacherPage();
           return user;
         }
       } catch (e) {
@@ -810,12 +884,18 @@
           const session = JSON.parse(sessionStr);
           const isValid = await CryptoSecurity.verifySession(session);
           if (isValid && session.user) {
+            if (session.user.role === 'admin') {
+              window.location.replace('admin.html');
+              return null;
+            }
             currentUserCache = session.user;
+            revealTeacherPage();
             return session.user;
           }
         } catch (e) {}
       }
 
+      revealTeacherPage();
       showUnauthModal();
       return null;
     }
@@ -859,16 +939,7 @@
     async function logoutTeacher() {
       try { if (supabaseClient) await supabaseClient.auth.signOut(); } catch (e) { console.error(e); }
       currentUserCache = null;
-      try {
-        sessionStorage.removeItem(INDEX_STORAGE_KEYS.CURRENT_USER);
-        localStorage.removeItem(INDEX_STORAGE_KEYS.CURRENT_USER);
-        sessionStorage.removeItem(INDEX_STORAGE_KEYS.USER_SESSION);
-        localStorage.removeItem(INDEX_STORAGE_KEYS.USER_SESSION);
-        localStorage.removeItem('moe_school4_current_user');
-        sessionStorage.removeItem('moe_school4_current_user');
-        localStorage.removeItem('moe_school4_session');
-        sessionStorage.removeItem('moe_school4_session');
-      } catch (e) {}
+      clearAllSessionStorageKeys();
       window.location.replace('login.html');
     }
 
@@ -900,7 +971,7 @@
         if (section) section.classList.add('hidden');
         if (btn) {
           btn.classList.remove('bg-brand-dark', 'text-white', 'shadow-sm');
-          btn.classList.add('text-slate-600', 'hover:text-brand-dark', 'hover:bg-brand-beige/30');
+          btn.classList.add('text-slate-600', 'hover:text-brand-dark', 'bg-brand-cream/70', 'lg:bg-transparent', 'border', 'border-brand-beige/60', 'lg:border-transparent', 'hover:bg-brand-beige/30');
         }
       });
 
@@ -909,7 +980,7 @@
       if (activeSection) activeSection.classList.remove('hidden');
       if (activeBtn) {
         activeBtn.classList.add('bg-brand-dark', 'text-white', 'shadow-sm');
-        activeBtn.classList.remove('text-slate-600', 'hover:text-brand-dark', 'hover:bg-brand-beige/30');
+        activeBtn.classList.remove('text-slate-600', 'hover:text-brand-dark', 'bg-brand-cream/70', 'lg:bg-transparent', 'border', 'border-brand-beige/60', 'lg:border-transparent', 'hover:bg-brand-beige/30');
       }
 
       if (tabId === 'my-initiatives') {
@@ -957,10 +1028,10 @@
 
       if (teacherViewScope === 'my') {
         if (btnMy) {
-          btnMy.className = 'flex-1 sm:flex-none px-4 py-2 rounded-lg bg-brand-dark text-white shadow-sm flex items-center justify-center gap-2 transition';
+          btnMy.className = 'px-2.5 sm:px-4 py-2 rounded-lg bg-brand-dark text-white shadow-sm flex items-center justify-center gap-1.5 sm:gap-2 transition';
         }
         if (btnAll) {
-          btnAll.className = 'flex-1 sm:flex-none px-4 py-2 rounded-lg text-slate-600 hover:text-brand-dark flex items-center justify-center gap-2 transition';
+          btnAll.className = 'px-2.5 sm:px-4 py-2 rounded-lg text-slate-600 hover:text-brand-dark flex items-center justify-center gap-1.5 sm:gap-2 transition';
         }
         if (explanation) {
           explanation.textContent = 'عرض مبادراتكِ ومتابعة بيانات الإنجاز الخاصة بكِ';
@@ -970,10 +1041,10 @@
         }
       } else {
         if (btnMy) {
-          btnMy.className = 'flex-1 sm:flex-none px-4 py-2 rounded-lg text-slate-600 hover:text-brand-dark flex items-center justify-center gap-2 transition';
+          btnMy.className = 'px-2.5 sm:px-4 py-2 rounded-lg text-slate-600 hover:text-brand-dark flex items-center justify-center gap-1.5 sm:gap-2 transition';
         }
         if (btnAll) {
-          btnAll.className = 'flex-1 sm:flex-none px-4 py-2 rounded-lg bg-brand-dark text-white shadow-sm flex items-center justify-center gap-2 transition';
+          btnAll.className = 'px-2.5 sm:px-4 py-2 rounded-lg bg-brand-dark text-white shadow-sm flex items-center justify-center gap-1.5 sm:gap-2 transition';
         }
         if (explanation) {
           explanation.textContent = 'استعراض عام لمبادرات منسوبات المدرسة (اسم المبادرة واسم صاحبتها فقط)';
