@@ -170,7 +170,7 @@
         
         <button onclick="switchTab('my-initiatives')" id="tabBtn-my-initiatives" class="tab-btn px-2.5 sm:px-3.5 lg:px-4 py-2 rounded-xl text-[11px] sm:text-xs lg:text-sm font-bold transition flex items-center justify-center lg:justify-start gap-1.5 sm:gap-2 text-center lg:text-right leading-tight lg:whitespace-nowrap bg-brand-dark text-white shadow-sm">
           <i class="fa-solid fa-rocket text-brand-sand shrink-0" aria-hidden="true"></i>
-          <span>مبادراتي وسجل الإنجاز</span>
+          <span>المبادرات</span>
           <span id="badgeMyCount" class="px-2 py-0.5 rounded-full text-[11px] bg-brand-brown text-white font-bold shrink-0">0</span>
         </button>
 
@@ -366,34 +366,16 @@
             <textarea id="initGoal" rows="2" required placeholder="ما هو المخرج المتوقع والأثر التعليمي القابل للقياس؟" class="w-full px-4 py-2.5 bg-brand-cream/40 border border-brand-beige rounded-xl text-xs sm:text-sm focus:outline-none focus:border-brand-brown focus:ring-2 focus:ring-brand-brown/20 transition"></textarea>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label class="block text-xs font-bold text-brand-dark mb-1.5">
-                رابط المبادرة
-              </label>
-              <input type="url" id="initEvidenceLink" placeholder="https://... رابط المبادرة (Google Drive / OneDrive / موقع المبادرة)" class="w-full px-4 py-2.5 bg-brand-cream/40 border border-brand-beige rounded-xl text-xs sm:text-sm focus:outline-none focus:border-brand-brown focus:ring-2 focus:ring-brand-brown/20 transition font-mono">
-            </div>
-
-            <div>
-              <div class="flex justify-between items-center mb-1.5">
-                <label class="text-xs font-bold text-brand-dark">نسبة الإنجاز الحالية للمبادرة:</label>
-                <span id="progressLabel" class="text-xs font-black text-brand-brown">10%</span>
-              </div>
-              <input type="range" id="initProgress" min="0" max="100" step="5" value="10" oninput="document.getElementById('progressLabel').textContent = this.value + '%'" class="w-full accent-brand-brown cursor-pointer">
-              <div class="flex justify-between text-[10px] text-slate-400 mt-1">
-                <span>فكرة وتخطيط (0%)</span>
-                <span>قيد التنفيذ (50%)</span>
-                <span>مكتملة الأركان (100%)</span>
-              </div>
-            </div>
+          <div>
+            <label class="block text-xs font-bold text-brand-dark mb-1.5">
+              رابط المبادرة
+            </label>
+            <input type="url" id="initEvidenceLink" placeholder="https://... رابط المبادرة (Google Drive / OneDrive / موقع المبادرة)" class="w-full px-4 py-2.5 bg-brand-cream/40 border border-brand-beige rounded-xl text-xs sm:text-sm focus:outline-none focus:border-brand-brown focus:ring-2 focus:ring-brand-brown/20 transition font-mono">
           </div>
 
          
 
           <div class="flex flex-col-reverse sm:flex-row flex-wrap items-stretch sm:items-center justify-end gap-3 pt-4 border-t border-brand-beige/60">
-            <button type="button" onclick="saveAsDraft()" class="w-full sm:w-auto px-5 py-2.5 bg-white hover:bg-brand-beige/40 text-slate-700 border border-brand-beige font-bold text-xs rounded-xl transition">
-              حفظ كمسودة
-            </button>
             <button type="submit" class="w-full sm:w-auto justify-center px-7 py-3 bg-brand-brown hover:bg-[#a17045] text-white font-bold text-xs sm:text-sm rounded-xl shadow-lg shadow-brand-brown/25 transition flex items-center gap-2">
               <i class="fa-solid fa-paper-plane"></i>
               <span>رفع المبادرة</span>
@@ -423,24 +405,16 @@
 
   </main>
 
-  <!-- نافذة منبثقة لتحديث نسبة الإنجاز ورابط المبادرة (Modal) -->
+  <!-- نافذة منبثقة لتحديث رابط المبادرة (Modal) -->
   <div id="progressModal" class="fixed inset-0 bg-brand-dark/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-brand-beige/80 space-y-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-brand-beige/80 space-y-4 max-h-[90dvh] overflow-y-auto custom-scrollbar">
       <div class="flex items-center justify-between border-b border-brand-beige/60 pb-3">
-        <h3 id="modalProgressTitle" class="text-sm font-bold text-brand-dark">تحديث نسبة الإنجاز ورابط المبادرة</h3>
+        <h3 id="modalProgressTitle" class="text-sm font-bold text-brand-dark">تحديث رابط المبادرة</h3>
         <button onclick="closeProgressModal()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button>
       </div>
 
       <div class="space-y-4 py-2">
         <input type="hidden" id="modalProgressInitId">
-        <div>
-          <div class="flex justify-between items-center mb-1 text-xs">
-            <span class="font-bold text-brand-dark">نسبة الإنجاز المحققة:</span>
-            <span id="modalProgressVal" class="font-black text-brand-brown text-sm">50%</span>
-          </div>
-          <input type="range" id="modalProgressSlider" min="0" max="100" step="5" value="50" oninput="document.getElementById('modalProgressVal').textContent = this.value + '%'" class="w-full accent-brand-brown cursor-pointer">
-        </div>
-
         <div>
           <label class="block text-xs font-bold text-brand-dark mb-1">تحديث رابط المبادرة المرفق (اختياري)</label>
           <input type="text" id="modalProgressEvidenceUrl" placeholder="https://... رابط المبادرة المرفق" class="w-full px-3 py-2 bg-brand-cream border border-brand-beige rounded-xl text-xs focus:outline-none focus:border-brand-brown font-mono">
@@ -451,6 +425,42 @@
         <button onclick="closeProgressModal()" class="px-4 py-2 bg-slate-100 text-slate-600 text-xs font-bold rounded-xl hover:bg-slate-200">إلغاء</button>
         <button onclick="saveProgressUpdate()" class="px-5 py-2 bg-brand-brown hover:bg-[#a17045] text-white text-xs font-bold rounded-xl shadow-md transition">حفظ التحديث</button>
       </div>
+    </div>
+  </div>
+
+  <!-- نافذة منبثقة لتأكيد حذف المبادرة بكلمة مرور الحساب -->
+  <div id="deleteInitiativeModal" class="fixed inset-0 bg-brand-dark/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-brand-maroon/30 space-y-4 max-h-[90dvh] overflow-y-auto custom-scrollbar">
+      <div class="flex items-center justify-between border-b border-brand-beige/60 pb-3">
+        <h3 class="text-sm font-black text-brand-maroon flex items-center gap-2">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+          <span>تأكيد حذف المبادرة</span>
+        </h3>
+        <button type="button" onclick="closeDeleteInitiativeModal()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <form onsubmit="event.preventDefault(); confirmDeleteInitiative();" class="space-y-4 py-1">
+        <input type="hidden" id="deleteInitId">
+        <div class="p-3 bg-brand-maroon/10 border border-brand-maroon/25 rounded-2xl text-xs text-brand-maroon space-y-1">
+          <div class="font-bold">هل أنتِ متأكدة من حذف المبادرة نهائياً؟</div>
+          <div id="deleteInitTitleDisplay" class="font-black text-brand-dark"></div>
+          <p class="text-[11px] text-slate-600">لا يمكن التراجع عن هذا الإجراء بعد الحذف.</p>
+        </div>
+
+        <div>
+          <label for="deleteInitPasswordInput" class="block text-xs font-bold text-brand-dark mb-1.5">أدخلي كلمة سر الحساب للتأكيد *</label>
+          <input type="password" id="deleteInitPasswordInput" required autocomplete="current-password" placeholder="••••••••" class="w-full px-3.5 py-2.5 bg-brand-cream border border-brand-beige rounded-xl text-xs focus:outline-none focus:border-brand-maroon focus:ring-2 focus:ring-brand-maroon/20">
+          <p id="deleteInitErrorMsg" class="hidden text-[11px] font-bold text-brand-maroon mt-1.5"></p>
+        </div>
+
+        <div class="pt-3 border-t border-brand-beige/60 flex justify-end gap-2">
+          <button type="button" onclick="closeDeleteInitiativeModal()" class="px-4 py-2 bg-slate-100 text-slate-600 text-xs font-bold rounded-xl hover:bg-slate-200">إلغاء</button>
+          <button type="submit" id="confirmDeleteInitBtn" class="px-5 py-2 bg-brand-maroon hover:bg-red-700 text-white text-xs font-bold rounded-xl shadow-md transition flex items-center gap-1.5">
+            <i class="fa-solid fa-trash"></i>
+            <span>تأكيد الحذف النهائي</span>
+          </button>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -1222,16 +1232,6 @@
                 ${escapeHtml(item.goal || item.problem || 'لا يوجد وصف مضاف')}
               </p>
 
-              <div class="space-y-1.5 pt-1">
-                <div class="flex justify-between items-center text-[11px]">
-                  <span class="text-slate-500 font-semibold">نسبة الإنجاز المحققة:</span>
-                  <span class="font-black text-brand-brown">${item.progress || 0}%</span>
-                </div>
-                <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
-                  <div class="h-full bg-brand-midgreen rounded-full transition-all duration-500" style="width: ${item.progress || 0}%"></div>
-                </div>
-              </div>
-
               ${item.supervisorNotes ? `
                 <div class="p-2.5 bg-brand-beige/30 rounded-xl border border-brand-sand/40 text-[11px] text-[#73512b] space-y-1">
                   <div class="font-bold flex items-center gap-1 text-brand-brown">
@@ -1243,16 +1243,22 @@
               ` : ''}
             </div>
 
-            <div class="pt-3 border-t border-brand-beige/60 flex items-center gap-2">
+            <div class="pt-3 border-t border-brand-beige/60 flex flex-wrap items-center gap-2">
               <a href="initiative-view.html?id=${encodeURIComponent(item.id)}" class="flex-1 py-2 bg-brand-dark/10 hover:bg-brand-dark hover:text-white text-brand-dark font-bold text-xs rounded-xl transition text-center flex items-center justify-center gap-1.5">
                 <i class="fa-solid fa-eye text-[11px]"></i>
                 <span>عرض التفاصيل</span>
               </a>
 
-              <button onclick="openProgressModal('${item.id}', '${escapeHtml(item.title).replace(/'/g, "\\'")}', ${item.progress || 0})" class="px-3.5 py-2 bg-brand-brown/15 hover:bg-brand-brown hover:text-white text-brand-brown font-bold text-xs rounded-xl transition flex items-center gap-1" title="تحديث نسبة الإنجاز ورابط المبادرة">
+              <button onclick="openProgressModal('${item.id}', '${escapeHtml(item.title).replace(/'/g, "\\'")}')" class="px-3.5 py-2 bg-brand-brown/15 hover:bg-brand-brown hover:text-white text-brand-brown font-bold text-xs rounded-xl transition flex items-center gap-1" title="تحديث رابط المبادرة">
                 <i class="fa-solid fa-sliders text-[11px]"></i>
                 <span>تحديث</span>
               </button>
+              ${(currentUser && String(item.ownerId) === String(currentUser.id)) ? `
+                <button onclick="openDeleteInitiativeModal('${item.id}', '${escapeHtml(item.title).replace(/'/g, "\\'")}')" class="px-3 py-2 bg-brand-maroon/10 hover:bg-brand-maroon hover:text-white text-brand-maroon font-bold text-xs rounded-xl transition border border-brand-maroon/25 flex items-center gap-1" title="حذف المبادرة">
+                  <i class="fa-solid fa-trash text-[11px]"></i>
+                  <span>حذف</span>
+                </button>
+              ` : ''}
             </div>
           </div>
         `;
@@ -1330,7 +1336,7 @@
       const problem = document.getElementById('initProblem').value.trim();
       const goal = document.getElementById('initGoal').value.trim();
       let initiativeUrl = document.getElementById('initEvidenceLink').value.trim();
-      const progress = parseInt(document.getElementById('initProgress').value) || 0;
+      const progress = 0;
 
       if (!title || !problem || !goal) {
         showToast('يرجى تعبئة كافة الحقول الإلزامية المطلوبة', 'error');
@@ -1356,7 +1362,7 @@
         // بناء البيانات باستخدام بيانات المعلمة المحملة من profiles،
         // مع إجبار owner_id على UUID الخاص بجلسة Supabase.
         const initiativeNumber = await getNextInitiativeNumber();
-        const status = progress === 100 ? 'completed' : (progress > 0 ? 'in_progress' : 'under_review');
+        const status = 'under_review';
         const payload = buildInitiativePayload(
           {
             title,
@@ -1394,101 +1400,11 @@
 
         await refreshCentralContent();
         document.getElementById('initiativeForm').reset();
-        document.getElementById('progressLabel').textContent = '10%';
-        document.getElementById('initProgress').value = 10;
         showToast(`✓ تم حفظ المبادرة ${initiativeNumber} في قاعدة البيانات ورفعها للاعتماد الإداري.`, 'success');
         switchTab('my-initiatives');
       } catch (e) {
         console.error('Create initiative:', e);
         showToast(`تعذر حفظ المبادرة: ${e.message || e}`, 'error');
-      }
-    }
-
-    async function saveAsDraft() {
-      const currentUser = getCurrentUser();
-      if (!currentUser || !currentUser.id) {
-        showToast('يرجى تسجيل الدخول أولاً', 'error');
-        return;
-      }
-      if (!supabaseClient) {
-        showToast('تعذر الاتصال بقاعدة البيانات.', 'error');
-        return;
-      }
-
-      const title = document.getElementById('initTitle').value.trim();
-      if (!title) {
-        showToast('يرجى إدخال عنوان المبادرة على الأقل لحفظها كمسودة', 'error');
-        return;
-      }
-      const category = document.getElementById('initCategory').value;
-      const target = document.getElementById('initTarget').value.trim();
-      const beneficiaries = parseInt(document.getElementById('initBeneficiaries').value) || 0;
-      const problem = document.getElementById('initProblem').value.trim();
-      const goal = document.getElementById('initGoal').value.trim();
-      let initiativeUrl = document.getElementById('initEvidenceLink').value.trim();
-      const progress = parseInt(document.getElementById('initProgress').value) || 0;
-      if (initiativeUrl && !/^https?:\/\//i.test(initiativeUrl)) initiativeUrl = 'https://' + initiativeUrl;
-
-      try {
-        // استخدام جلسة Supabase نفسها التي تم الاعتماد عليها عند تحميل بيانات المعلمة.
-        const { data: sessionData, error: sessionError } = await supabaseClient.auth.getSession();
-        if (sessionError) throw sessionError;
-
-        const authUser = sessionData?.session?.user;
-        if (!authUser?.id) {
-          showToast('انتهت جلسة تسجيل الدخول، يرجى تسجيل الدخول مرة أخرى.', 'error');
-          return;
-        }
-
-        // UUID الحقيقي للمستخدم في Supabase، وهو نفسه auth.uid().
-        const ownerId = authUser.id;
-
-        const initiativeNumber = await getNextInitiativeNumber();
-        const payload = buildInitiativePayload(
-          {
-            title: title + ' (مسودة)',
-            category,
-            target,
-            beneficiaries,
-            problem,
-            goal,
-            initiativeUrl,
-            evidenceLink: '',
-            progress,
-            startDate: new Date().toISOString().split('T')[0]
-          },
-          {
-            ...currentUser,
-            id: ownerId
-          },
-          initiativeNumber,
-          'under_review'
-        );
-
-        // ضمان التطابق التام مع auth.uid() لمنع خطأ RLS.
-        payload.owner_id = ownerId;
-        payload.data.isDraft = true;
-
-        const { error } = await supabaseClient
-          .from('initiatives')
-          .insert(payload);
-
-        if (error) {
-          console.error('Save draft - Supabase error:', error);
-          console.error('Save draft - owner_id:', payload.owner_id);
-          console.error('Save draft - auth.uid():', authUser.id);
-          throw error;
-        }
-
-        await refreshCentralContent();
-        document.getElementById('initiativeForm').reset();
-        document.getElementById('progressLabel').textContent = '10%';
-        document.getElementById('initProgress').value = 10;
-        showToast(`✓ تم حفظ المسودة ${initiativeNumber} في قاعدة البيانات.`, 'success');
-        switchTab('my-initiatives');
-      } catch (e) {
-        console.error('Save draft:', e);
-        showToast(`تعذر حفظ المسودة: ${e.message || e}`, 'error');
       }
     }
 
@@ -1574,17 +1490,15 @@
       `).join('');
     }
 
-    function openProgressModal(id, title, currentProgress) {
+    function openProgressModal(id, title) {
       const currentUser = getCurrentUser();
       const item = getInitiatives().find(i => String(i.id) === String(id));
       if (!item || !currentUser || String(item.ownerId) !== String(currentUser.id)) {
-        showToast('عفواً، لا يمكن تحديث نسبة الإنجاز إلا لصاحبة المبادرة فقط', 'error');
+        showToast('عفواً، لا يمكن تحديث رابط المبادرة إلا لصاحبة المبادرة فقط', 'error');
         return;
       }
       document.getElementById('modalProgressInitId').value = id;
-      document.getElementById('modalProgressTitle').textContent = `تحديث نسبة إنجاز: ${title}`;
-      document.getElementById('modalProgressSlider').value = currentProgress || 0;
-      document.getElementById('modalProgressVal').textContent = (currentProgress || 0) + '%';
+      document.getElementById('modalProgressTitle').textContent = `تحديث رابط المبادرة: ${title}`;
       const evidenceInput = document.getElementById('modalProgressEvidenceUrl');
       if (evidenceInput) evidenceInput.value = item.initiativeUrl || '';
       document.getElementById('progressModal').classList.remove('hidden');
@@ -1596,7 +1510,6 @@
 
     async function saveProgressUpdate() {
       const id = document.getElementById('modalProgressInitId').value;
-      const progress = parseInt(document.getElementById('modalProgressSlider').value) || 0;
       let initiativeUrl = document.getElementById('modalProgressEvidenceUrl').value.trim();
       const currentUser = getCurrentUser();
       const item = getInitiatives().find(i => String(i.id) === String(id));
@@ -1606,27 +1519,124 @@
         return;
       }
       if (initiativeUrl && !/^https?:\/\//i.test(initiativeUrl)) initiativeUrl = 'https://' + initiativeUrl;
-      const status = progress === 100 ? 'completed' : (progress > 0 ? 'in_progress' : (UI_STATUS_TO_DB[item.status] || 'under_review'));
       try {
         const mergedData = {
           ...(item.data && typeof item.data === 'object' ? item.data : {}),
-          initiativeUrl, progress,
-          status: DB_STATUS_TO_UI[status] || item.status
+          initiativeUrl
         };
         const { error } = await supabaseClient.from('initiatives').update({
           initiative_url: initiativeUrl || null,
-          progress,
-          status,
           data: mergedData
         }).eq('id', id).eq('owner_id', currentUser.id);
         if (error) throw error;
         await refreshCentralContent();
-        showToast('✓ تم حفظ وتحديث نسبة الإنجاز ورابط المبادرة في Supabase بنجاح', 'success');
+        showToast('✓ تم حفظ وتحديث رابط المبادرة في Supabase بنجاح', 'success');
         renderTeacherInitiatives();
         closeProgressModal();
       } catch (e) {
         console.error('Update initiative:', e);
         showToast(`تعذر تحديث المبادرة: ${e.message || e}`, 'error');
+      }
+    }
+
+    function openDeleteInitiativeModal(id, title) {
+      const currentUser = getCurrentUser();
+      const item = getInitiatives().find(i => String(i.id) === String(id));
+      if (!item || !currentUser || String(item.ownerId) !== String(currentUser.id)) {
+        showToast('عفواً، لا يمكن حذف المبادرة إلا لصاحبتها فقط', 'error');
+        return;
+      }
+      document.getElementById('deleteInitId').value = id;
+      document.getElementById('deleteInitTitleDisplay').textContent = title || item.title || '';
+      const passInput = document.getElementById('deleteInitPasswordInput');
+      if (passInput) passInput.value = '';
+      const errEl = document.getElementById('deleteInitErrorMsg');
+      if (errEl) { errEl.textContent = ''; errEl.classList.add('hidden'); }
+      document.getElementById('deleteInitiativeModal').classList.remove('hidden');
+      setTimeout(() => passInput && passInput.focus(), 100);
+    }
+
+    function closeDeleteInitiativeModal() {
+      document.getElementById('deleteInitiativeModal').classList.add('hidden');
+      const passInput = document.getElementById('deleteInitPasswordInput');
+      if (passInput) passInput.value = '';
+    }
+
+    async function confirmDeleteInitiative() {
+      const id = document.getElementById('deleteInitId').value;
+      const password = document.getElementById('deleteInitPasswordInput').value;
+      const errEl = document.getElementById('deleteInitErrorMsg');
+      const btn = document.getElementById('confirmDeleteInitBtn');
+      const showDeleteErr = (msg) => {
+        if (errEl) {
+          errEl.textContent = msg;
+          errEl.classList.remove('hidden');
+        } else {
+          showToast(msg, 'error');
+        }
+      };
+
+      if (!password) {
+        showDeleteErr('يرجى إدخال كلمة سر الحساب أولاً.');
+        return;
+      }
+      if (!supabaseClient) {
+        showDeleteErr('تعذر الاتصال بقاعدة البيانات.');
+        return;
+      }
+
+      const currentUser = getCurrentUser();
+      const item = getInitiatives().find(i => String(i.id) === String(id));
+      if (!item || !currentUser || String(item.ownerId) !== String(currentUser.id)) {
+        showToast('عفواً، لا يمكن حذف المبادرة إلا لصاحبتها فقط', 'error');
+        closeDeleteInitiativeModal();
+        return;
+      }
+
+      if (btn) { btn.disabled = true; btn.classList.add('opacity-60'); }
+      if (errEl) errEl.classList.add('hidden');
+
+      try {
+        const { data: sessionData, error: sessionError } = await supabaseClient.auth.getSession();
+        if (sessionError) throw sessionError;
+        const authUser = sessionData?.session?.user;
+        const authEmail = authUser?.email || currentUser.email;
+        if (!authUser?.id || !authEmail) {
+          showDeleteErr('انتهت جلسة تسجيل الدخول، يرجى تسجيل الدخول مرة أخرى.');
+          return;
+        }
+
+        const { error: verifyError } = await supabaseClient.auth.signInWithPassword({
+          email: authEmail,
+          password
+        });
+        if (verifyError) {
+          showDeleteErr('كلمة سر الحساب غير صحيحة، يرجى المحاولة مرة أخرى.');
+          return;
+        }
+
+        const { data: deletedRows, error: deleteError } = await supabaseClient
+          .from('initiatives')
+          .delete()
+          .eq('id', id)
+          .eq('owner_id', authUser.id)
+          .select('id');
+
+        if (deleteError) throw deleteError;
+        if (!deletedRows || deletedRows.length === 0) {
+          showDeleteErr('تعذر حذف المبادرة من قاعدة البيانات. تأكد من صلاحيات الحذف (RLS).');
+          return;
+        }
+
+        await refreshCentralContent();
+        renderTeacherInitiatives();
+        closeDeleteInitiativeModal();
+        showToast('✓ تم حذف المبادرة نهائياً بنجاح', 'success');
+      } catch (e) {
+        console.error('Delete initiative:', e);
+        showDeleteErr(`تعذر حذف المبادرة: ${e.message || e}`);
+      } finally {
+        if (btn) { btn.disabled = false; btn.classList.remove('opacity-60'); }
       }
     }
 
@@ -1730,12 +1740,23 @@
       }
     });
 
+    let lastTeacherFocusSyncAt = 0;
+    let isTeacherFocusSyncing = false;
     window.addEventListener('focus', async () => {
-      if (supabaseClient) {
-        await refreshCentralContent();
-        renderTeacherInitiatives();
+      if (isTeacherFocusSyncing) return;
+      const now = Date.now();
+      if (now - lastTeacherFocusSyncAt < 15000) return;
+      lastTeacherFocusSyncAt = now;
+      isTeacherFocusSyncing = true;
+      try {
+        if (supabaseClient) {
+          await refreshCentralContent();
+          renderTeacherInitiatives();
+        }
+        renderNeedsBank();
+      } finally {
+        isTeacherFocusSyncing = false;
       }
-      renderNeedsBank();
     });
 
     document.addEventListener('DOMContentLoaded', async () => {

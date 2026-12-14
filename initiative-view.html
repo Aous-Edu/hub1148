@@ -351,17 +351,6 @@
       </div>
     </section>
 
-    <!-- شريط نسبة الإنجاز وقياس الأثر -->
-    <section class="p-4 bg-brand-cream/60 rounded-xl border border-brand-beige space-y-2 text-xs">
-      <div class="flex justify-between items-center">
-        <span class="font-bold text-brand-dark">نسبة الإنجاز المحققة والموثقة:</span>
-        <span id="docProgressText" class="font-black text-brand-midgreen text-sm"></span>
-      </div>
-      <div class="w-full h-3 bg-stone-200 rounded-full overflow-hidden">
-        <div id="docProgressBar" class="h-full bg-brand-midgreen rounded-full transition-all duration-500"></div>
-      </div>
-    </section>
-
     <!-- توجيهات وملاحظات المشرفة التربوية والاعتماد -->
     <section class="p-5 bg-brand-beige/30 rounded-xl border-2 border-brand-sand/50 text-xs space-y-2">
       <div class="flex items-center gap-2 font-bold text-brand-dark text-sm">
@@ -754,8 +743,6 @@
       document.getElementById('docGoal').textContent = escapeHtml(item.goal);
       document.getElementById('docMetric').textContent = escapeHtml(item.metric || item.goal || 'مؤشر أثر نوعي معتمد');
       document.getElementById('docPlan').textContent = escapeHtml(item.plan || 'الخطة قيد التحديث');
-      document.getElementById('docProgressText').textContent = escapeHtml(item.progress || 0) + '%';
-      document.getElementById('docProgressBar').style.width = (item.progress || 0) + '%';
       document.getElementById('docSupervisorNotes').textContent = escapeHtml(item.supervisorNotes || 'المبادرة مستوفية للشروط المبدئية ومسجلة في المنظومة.');
 
       const statusBadge = document.getElementById('docStatusBadge');

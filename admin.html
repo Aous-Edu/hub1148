@@ -17,7 +17,7 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
   <!-- PptxGenJS لإنشاء وتصدير عروض PowerPoint الرسمية -->
-  <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -835,9 +835,8 @@
               <th class="p-4 min-w-[220px]">عنوان المبادرة النوعية</th>
               <th class="p-4 min-w-[170px]">المعلمة / المسار</th>
               <th class="p-4 min-w-[120px]">المستفيدات</th>
-              <th class="p-4 min-w-[140px]">نسبة الإنجاز</th>
               <th class="p-4 min-w-[140px]">حالة المبادرة</th>
-              <th class="p-4 min-w-[130px] text-center whitespace-nowrap no-print">الإجراء الإداري</th>
+              <th class="p-4 min-w-[190px] text-center whitespace-nowrap no-print">الإجراء الإداري</th>
             </tr>
           </thead>
           <tbody id="adminInitiativesTableBody" class="divide-y divide-brand-beige/40 text-slate-800">
@@ -1447,7 +1446,7 @@
 
   <!-- نافذة تسجيل طلب استعادة كلمة سر يدوي للإدارة -->
   <div id="adminManualPassRequestModal" class="fixed inset-0 bg-brand-dark/75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-brand-beige space-y-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-brand-beige space-y-4 max-h-[90dvh] overflow-y-auto custom-scrollbar">
       <div class="flex justify-between items-center border-b border-brand-beige/60 pb-3">
         <div class="flex items-center gap-2.5">
           <div class="w-9 h-9 rounded-xl bg-brand-brown/15 text-brand-brown flex items-center justify-center text-base border border-brand-brown/30">
@@ -2230,7 +2229,7 @@
         const currentTeachers = getTeachers();
         tbody.innerHTML = `
           <tr>
-            <td colspan="7" class="p-8 sm:p-12 text-center bg-brand-cream/30">
+            <td colspan="6" class="p-8 sm:p-12 text-center bg-brand-cream/30">
               <div class="max-w-md mx-auto space-y-3">
                 <div class="w-14 h-14 mx-auto rounded-2xl bg-brand-brown/15 text-brand-brown flex items-center justify-center text-2xl border border-brand-brown/30">
                   <i class="fa-solid fa-folder-open"></i>
@@ -2269,7 +2268,7 @@
       if (filtered.length === 0) {
         tbody.innerHTML = `
           <tr>
-            <td colspan="7" class="p-8 text-center text-slate-500">
+            <td colspan="6" class="p-8 text-center text-slate-500">
               <i class="fa-solid fa-filter-circle-xmark text-3xl mb-2 block text-slate-400"></i>
               <span>لا توجد مبادرات مطابقة للفلاتر أو كلمة البحث الحالية</span>
             </td>
@@ -2288,7 +2287,6 @@
         const safeCategory = escapeHtml(item.category || 'عام');
         const safeBeneficiaries = item.beneficiaries || 0;
         const safeStartDate = escapeHtml(item.startDate || '-');
-        const safeProgress = item.progress || 0;
 
         let statusBadge = '';
         if (item.status === 'قيد التنفيذ') {
@@ -2321,17 +2319,9 @@
               <div class="text-slate-700 font-bold text-xs">${safeBeneficiaries} مستفيدة</div>
               <div class="text-[10px] text-slate-400 font-mono mt-0.5">${safeStartDate}</div>
             </td>
-            <td data-label="نسبة الإنجاز" class="p-4 whitespace-nowrap">
-              <div class="flex items-center gap-2">
-                <div class="w-20 h-2 bg-slate-100 rounded-full overflow-hidden border border-brand-beige">
-                  <div class="h-full bg-brand-midgreen rounded-full" style="width: ${safeProgress}%"></div>
-                </div>
-                <span class="font-bold text-brand-brown text-xs font-mono">${safeProgress}%</span>
-              </div>
-            </td>
             <td data-label="الحالة" class="p-4 whitespace-nowrap">${statusBadge}</td>
             <td data-label="الإجراء الإداري" class="p-4 text-center whitespace-nowrap no-print">
-              <div class="flex flex-wrap items-center justify-center gap-1.5">
+              <div class="inline-flex flex-wrap md:flex-nowrap items-center justify-center gap-1.5 md:whitespace-nowrap">
                 <button onclick="openReviewModal('${safeId}')" class="px-3 py-1.5 bg-brand-brown hover:bg-[#a17045] text-white font-bold text-xs rounded-xl shadow-sm transition flex items-center gap-1" title="مراجعة واعتماد المبادرة">
                   <i class="fa-solid fa-magnifying-glass"></i>
                   <span>مراجعة</span>
@@ -2382,17 +2372,6 @@
         evidenceContainer.classList.add('hidden');
       }
 
-      const featuredBtn = document.getElementById('modalFeaturedBtn');
-      if (featuredBtn) {
-        if (item.isFeatured) {
-          featuredBtn.innerHTML = `<i class="fa-solid fa-star"></i> <span>إلغاء وسم التميز</span>`;
-          featuredBtn.className = 'px-4 py-2 bg-slate-200 text-slate-700 font-bold text-xs rounded-xl shadow-sm transition flex items-center gap-1.5';
-        } else {
-          featuredBtn.innerHTML = `<i class="fa-solid fa-star"></i> <span>ترشيح للتميز ⭐</span>`;
-          featuredBtn.className = 'px-4 py-2 bg-brand-brown/15 hover:bg-brand-brown hover:text-white text-brand-brown border border-brand-brown/40 font-bold text-xs rounded-xl shadow-sm transition flex items-center gap-1.5';
-        }
-      }
-
       document.getElementById('reviewModal').classList.remove('hidden');
     }
 
@@ -2410,28 +2389,9 @@
       if (item) {
         item.status = newStatus;
         item.supervisorNotes = notes;
-        
-        if (newStatus === 'مكتملة') {
-          item.progress = 100;
-        } else if (newStatus === 'قيد التنفيذ' && item.progress === 0) {
-          item.progress = 25;
-        }
 
         saveInitiatives(all);
         showToast(`تم تغيير حالة المبادرة إلى "${newStatus}" وتحديث التوجيهات`, 'success');
-        renderAdminTable();
-      }
-      closeReviewModal();
-    }
-
-    function applyFeaturedToggle() {
-      if (!currentSelectedInitId) return;
-      const all = getInitiatives();
-      const item = all.find(i => i.id === currentSelectedInitId);
-      if (item) {
-        item.isFeatured = !item.isFeatured;
-        saveInitiatives(all);
-        showToast(item.isFeatured ? 'تم وسم المبادرة كـ "مبادرة متميزة" في لوحة الشرف ⭐' : 'تمت إزالة وسم التميز', 'success');
         renderAdminTable();
       }
       closeReviewModal();
@@ -2460,6 +2420,13 @@
 
       const statuses = ['قيد المراجعة', 'قيد التنفيذ', 'تحتاج تعديل', 'مكتملة'];
       const statusCounts = statuses.map(s => all.filter(i => i.status === s || (s === 'قيد المراجعة' && i.status === 'مرحلة التخطيط')).length);
+      const categories = ['التعليم والتعلم', 'الذكاء الاصطناعي والتقنيات الحديثة', 'البيئة الجاذبة', 'الانضباط المدرسي', 'التطوير المهني المستمر', 'الأنشطة المدرسية والمسابقات', 'الموهبة والابتكار', 'الإدارة المدرسية والشراكة المجتمعية'];
+      const catCounts = categories.map(c => all.filter(i => i.category === c).length);
+      const chartSig = JSON.stringify({ statusCounts, catCounts });
+      if (window.__lastAdminChartSig === chartSig && statusChartInstance && categoryChartInstance) {
+        return;
+      }
+      window.__lastAdminChartSig = chartSig;
 
       const statusCtx = document.getElementById('statusChart')?.getContext('2d');
       if (statusCtx && typeof Chart !== 'undefined') {
@@ -2491,9 +2458,6 @@
           }
         });
       }
-
-      const categories = ['التعليم والتعلم', 'الذكاء الاصطناعي والتقنيات الحديثة', 'البيئة الجاذبة', 'الانضباط المدرسي', 'التطوير المهني المستمر', 'الأنشطة المدرسية والمسابقات', 'الموهبة والابتكار', 'الإدارة المدرسية والشراكة المجتمعية'];
-      const catCounts = categories.map(c => all.filter(i => i.category === c).length);
 
       const catCtx = document.getElementById('categoryChart')?.getContext('2d');
       if (catCtx && typeof Chart !== 'undefined') {
@@ -2625,10 +2589,6 @@
         return;
       }
 
-      let progress = 10;
-      if (status === 'مكتملة') progress = 100;
-      else if (status === 'قيد التنفيذ') progress = 50;
-
       const newInit = {
         id: '',
         initiativeNumber: nextStableCode('I', getInitiatives(), 'initiativeNumber'),
@@ -2644,7 +2604,7 @@
         problem: 'مبادرة نوعية مسجلة في الثانوية الرابعة بالجبيل',
         goal,
         status,
-        progress,
+        progress: 0,
         supervisorNotes: 'مسجلة ومعتمدة في منظومة الإدارة المدرسية',
         evidenceLink: link,
         createdAt: new Date().toISOString().split('T')[0]
@@ -2834,9 +2794,9 @@
         return;
       }
 
-      let csv = "\uFEFFالكود,العنوان,صاحبة المبادرة,مجال المبادرة,المستفيدون,نسبة الإنجاز,الحالة,ملاحظات الإدارة\n";
+      let csv = "\uFEFFالكود,العنوان,صاحبة المبادرة,مجال المبادرة,المستفيدون,الحالة,ملاحظات الإدارة\n";
       all.forEach(i => {
-        csv += `"${sanitizeForCSV(i.id)}","${sanitizeForCSV(i.title)}","${sanitizeForCSV(stripHonorifics(i.teacherName))}","${sanitizeForCSV(i.category)}","${sanitizeForCSV(i.beneficiaries)}","${sanitizeForCSV(i.progress)}%","${sanitizeForCSV(i.status)}","${sanitizeForCSV(i.supervisorNotes)}"\n`;
+        csv += `"${sanitizeForCSV(i.id)}","${sanitizeForCSV(i.title)}","${sanitizeForCSV(stripHonorifics(i.teacherName))}","${sanitizeForCSV(i.category)}","${sanitizeForCSV(i.beneficiaries)}","${sanitizeForCSV(i.status)}","${sanitizeForCSV(i.supervisorNotes)}"\n`;
       });
 
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
@@ -3198,7 +3158,7 @@
       if (teachers.length === 0) {
         tbody.innerHTML = `
           <tr>
-            <td colspan="7" class="p-8 sm:p-12 text-center bg-brand-cream/30">
+            <td colspan="6" class="p-8 sm:p-12 text-center bg-brand-cream/30">
               <div class="max-w-md mx-auto space-y-3">
                 <div class="w-14 h-14 mx-auto rounded-2xl bg-brand-brown/15 text-brand-brown flex items-center justify-center text-2xl border border-brand-brown/30 shadow-sm">
                   <i class="fa-solid fa-users"></i>
@@ -3223,7 +3183,7 @@
       if (filtered.length === 0) {
         tbody.innerHTML = `
           <tr>
-            <td colspan="7" class="p-8 text-center text-slate-500">
+            <td colspan="6" class="p-8 text-center text-slate-500">
               <i class="fa-solid fa-user-slash text-3xl mb-2 block text-slate-400"></i>
               <span>لا توجد حسابات مطابقة لكلمة البحث الحالية</span>
             </td>
@@ -3285,7 +3245,7 @@
               </span>
             </td>
             <td data-label="إجراءات التحكم" class="p-4 text-center whitespace-nowrap no-print">
-              <div class="flex flex-wrap items-center justify-center gap-1.5">
+              <div class="inline-flex flex-wrap md:flex-nowrap items-center justify-center gap-1.5 md:whitespace-nowrap">
                 <button onclick="openEditTeacherModal('${safeId}')" class="px-2.5 py-1.5 bg-brand-dark/10 hover:bg-brand-dark hover:text-white text-brand-dark font-bold text-xs rounded-xl transition" title="تعديل بيانات الحساب">
                   <i class="fa-solid fa-pen-to-square"></i>
                   <span>تعديل</span>
@@ -3826,7 +3786,7 @@
             <td data-label="تاريخ الطلب" class="p-4 text-xs text-slate-400 font-mono whitespace-nowrap">${safeDate}</td>
             <td data-label="الحالة" class="p-4 whitespace-nowrap">${statusBadge}</td>
             <td data-label="إجراء الإدارة" class="p-4 text-center whitespace-nowrap no-print">
-              <div class="flex flex-wrap items-center justify-center gap-1.5">
+              <div class="inline-flex flex-wrap md:flex-nowrap items-center justify-center gap-1.5 md:whitespace-nowrap">
                 ${isPending ? `
                   <button onclick="approveResetRequest('${safeId}')" class="px-3 py-1.5 bg-brand-midgreen hover:bg-[#366c63] text-white font-bold text-xs rounded-xl shadow-sm transition flex items-center gap-1" title="اعتماد وتشفير كلمة السر الجديدة">
                     <i class="fa-solid fa-check"></i>
@@ -4015,7 +3975,12 @@
       }
     });
 
+    let lastAdminFocusSyncAt = 0;
     window.addEventListener('focus', () => {
+      if (!isAdminAuthenticatedSync()) return;
+      const now = Date.now();
+      if (now - lastAdminFocusSyncAt < 15000) return;
+      lastAdminFocusSyncAt = now;
       renderAdminTable();
       loadAdminAccounts();
       renderTeachersTable();
